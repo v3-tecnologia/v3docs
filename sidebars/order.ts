@@ -32,12 +32,6 @@ const sidebar: SidebarsConfig = {
           className: "api-method post",
           collapsed: true,
           items: [
-            {
-              type: "doc",
-              id: "openapi/order/contracts/config",
-              label: "Configuração avançada",
-              className: "api-method post",
-            },
             ...require("./order-contracts.generated.json"),
           ],
         },
