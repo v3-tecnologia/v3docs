@@ -1,14 +1,15 @@
 ---
 id: device-state
 title: "Estado do dispositivo"
-description: "Solicita o estado atual do dispositivo. Não exige campos em parameters."
+description: "Contrato do tipo de ordem `DEVICE_STATE`."
 sidebar_label: "Estado do dispositivo"
 hide_title: true
 hide_table_of_contents: true
-api: H4sIAAAAAAAAA+1XwW7jNhD9FUKnFnBsZ7d78S2bGGjQRRPEbi+2saClsc2NRKok5doV9DFBD4secir6BfqxzlCSLUuK2+32tpuDQ1Lk8M3Mm+FM6gVgfC1iK5T0Rt5EhcIXljPFwFgeKMZtwkOGg0CYWBlhxVb12Y/577hjJ9bAfB7hOoOIxVzzCCxo0/d63nHmjWZp457bm4ZIPCDoQ8ztBscSj+IsgK3w4b0IcEnDL4nQEHgjqxPoecbfQMS9UerZfUybjdVCrr0sWxSbUYG3KtjTjtPL7/k+VDxweBmu8/wjqRMAUzoAaTou85W0IC3J4nGMNuIka/DBkMC0jUUtP4BvTwTNPJKO1kB4sVYxaCvA0JlyvYXznUAXHGExIQOxFUHChWGcGdBoc4IfcNOfy2v873ZGZFquNd+z/A+GV/lgDH1ESSulI06CIAb8QaXIVSVod4YcYSEy/6RMzb2lgJZevtIaQmcpcmFLv1sCIFZozEBppmIfl5Frzi2aozsBb5AWPYNzutoI5ylUdgJMks+EdBoFqkf2yJ/YGrRjbWJVhDf7ToJTMuK7dyDXSK/RmyFOhaymr3tNCp2yt4n7Bm9AwpsY/PwZ4eNEAhk5f9ICJ04BxayID6SKPsXMVtiQFsZFBDYCBcHBDmOOtszSbJFVgpswp/X7mSkjO+A1KKW+KFEmEXn1Zvzz7fX4/WR6NR17i4z+atcdqTo7oD450Yx6RFcJ0WgvJU3BjFfDV228dw4nyC0xuhGc3ieE4EvBdbD357AU7VkeKJNGGXMtm6LKGw2rrqiWjxVFNPiJNueldGK6OXsEeWOTDuJO3PqZowcuVWTMGqzt2OG8+91w2L7uoRazGKnb/CkUAf/vrvRV0EHz6/zPQKxdmIDWqsseAVguwo5AdrMCXwjr/HkL4Tk5RiXadxB4GN6tXBicQoyVQNV016vUMtyi1woAfE+jCkCPxcg32AHGnkKuuHeW4bOGowSRsBLnGX8fTAOs2MK+n07vj5oRVkyYzstFzmnlkPzZJuG/sc6LxLhsS3XVA6VoLX7DqPrKiC+JEW+6UsUYJTBnKOn8ho85VjpKf6XGl0MNwkbvobB7Z6yrWPwA+6uESrTZgixAxnPevw0OzcEFgQW6gq+p5nBlhKZiFMuQjaKNWDpZV5qQJG9QnDOD9NBdZIOySiAEeltVOIlGGngba2MzGgyQhFza/va14TJYql3fV9Fge+lcU+GeEBkL59bRp0VvswFO0A7dzVvgGjSbqkeQtfLQHXQ2Io4/HDuZ8efVYdRhrVQRG9Jyn0Iqa9JqQoGXf6TSxNVr+RM5ksiFtQosEa6Q6MUE4+AvMLgYKctND8s2pJyQm/zpIuTYnmAZXCtaXXtYcBKKdSmWIsTsj3U/42jJmMtNVe0TabFGqSrWouav1cXOw4Zd3d/iInmrgD7sD/uXrnZHf0fcZYfS0t2VdEP39Jhq/s8+uPSPhZ0dxCFHJiBER620pOSspDLxb1RveY8N44YojBvTdMkN/KTDLKNlpIamYMHhlmOtvCyaAg8x0hjJv+KhgTOKfvNQ9nTfsq6evBN8RVRJXcyWhwnNcPiItK337I5zJekJVfH9urj7YkpSjudbuT3rVSeufB9ie3ZvPdzv7yZT3Lwse//IPQSe5r9SB4u/Iy+dS8bmpXnn3ojNaIGxtPhH30hH+jI/Cay51ztuObq5JsKJyarxohi4OY4z8qlzgksRDkzqhVyuE74mkIUyFPq8TBzHpEC26FWDWuCfuqGRUwoD0i+Zs/NEmhYZJ8sO+4tPL5445LFiN5GCury/AcxXrqlMEgAA
+api: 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
 sidebar_class_name: "post api-method"
 info_path: docs/openapi/order/orders-api
 custom_edit_url: null
+generated: order-contract
 ---
 
 import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
@@ -29,12 +30,9 @@ import Heading from "@theme/Heading";
   path={"/devices/{device_id}/orders"}
   context={"endpoint"}
 >
-  
 </MethodEndpoint>
 
-
-
-Solicita o estado atual do dispositivo. Não exige campos em parameters.
+Contrato do tipo de ordem `DEVICE_STATE`.
 
 <Heading
   id={"request"}
@@ -47,20 +45,17 @@ Solicita o estado atual do dispositivo. Não exige campos em parameters.
 <ParamsDetails
   parameters={[{"description":"ID do dispositivo","in":"path","name":"device_id","required":true,"schema":{"type":"string"}}]}
 >
-  
 </ParamsDetails>
 
 <RequestSchema
   title={"Corpo"}
-  body={{"description":"Payload para criação de ordens","required":true,"content":{"application/json":{"schema":{"type":"object","required":["orders"],"properties":{"orders":{"description":"Lista de ordens individuais a serem criadas.\nCada ordem do array é processada de forma independente.","type":"array","items":{"type":"object","required":["parameters","type"],"properties":{"correlation_id":{"description":"Identificador opcional para rastreamento da requisição.\nSe não informado, será gerado automaticamente.","maxLength":50,"minLength":3,"type":"string"},"parameters":{"description":"Dados específicos necessários para o tipo de ordem.","type":"array","items":{"type":"object","title":"Estado do dispositivo"},"example":[{}]},"type":{"description":"Tipo de ordem solicitada.","type":"string","enum":["DEVICE_STATE"]}}}}},"example":{"orders":[{"type":"DEVICE_STATE","parameters":[{}]}]}}}}}}
+  body={{"description":"Payload para criação de ordens","required":true,"content":{"application/json":{"schema":{"type":"object","required":["orders"],"properties":{"orders":{"type":"array","description":"Lista de ordens a serem processadas.","items":{"type":"object","required":["type","parameters"],"properties":{"type":{"type":"string","description":"Tipo da ordem solicitada.","enum":["DEVICE_STATE"]},"correlation_id":{"type":"string","description":"Identificador opcional para rastrear a ordem."},"parameters":{"type":"array","description":"Parâmetros específicos deste tipo de ordem.","items":{"type":"object","title":"Estado do dispositivo","required":[],"properties":{}},"example":[{}]}}}}}},"example":{"orders":[{"type":"DEVICE_STATE","correlation_id":"CMD_DEVICE_STATE_001","parameters":[{}]}]}}}}}
 >
-  
 </RequestSchema>
 
 <StatusCodes
   id={undefined}
   label={"Respostas"}
-  responses={{"202":{"description":"Ordem enviada para criação","content":{"application/json":{"schema":{"properties":{"orders":{"items":{"properties":{"correlation_id":{"description":"Identificador de correlação da ordem","type":"string"},"href":{"description":"Link para o recurso da ordem","type":"string"},"id":{"description":"ID da ordem","type":"string"},"status":{"description":"Status da ordem","type":"string"}},"type":"object"},"type":"array"}},"type":"object"}}}},"400":{"description":"Requisição inválida","content":{"application/json":{"schema":{"properties":{"code":{"description":"Código do erro","type":"string"},"detail":{"description":"Descrição legível do erro","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Origem do erro, por exemplo o campo que causou o erro"},"status":{"description":"Código de status HTTP","type":"integer"},"title":{"description":"Título legível do erro","type":"string"}},"type":"object"}}}},"401":{"description":"Não autorizado","content":{"application/json":{"schema":{"properties":{"code":{"description":"Código do erro","type":"string"},"detail":{"description":"Descrição legível do erro","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Origem do erro, por exemplo o campo que causou o erro"},"status":{"description":"Código de status HTTP","type":"integer"},"title":{"description":"Título legível do erro","type":"string"}},"type":"object"}}}},"500":{"description":"Erro interno do servidor","content":{"application/json":{"schema":{"properties":{"code":{"description":"Código do erro","type":"string"},"detail":{"description":"Descrição legível do erro","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Origem do erro, por exemplo o campo que causou o erro"},"status":{"description":"Código de status HTTP","type":"integer"},"title":{"description":"Título legível do erro","type":"string"}},"type":"object"}}}}}}
+  responses={{"202":{"description":"Ordem enviada para criação","content":{"application/json":{"schema":{"type":"object"}}}},"400":{"description":"Requisição inválida","content":{"application/json":{"schema":{"type":"object"}}}},"401":{"description":"Não autorizado","content":{"application/json":{"schema":{"type":"object"}}}},"500":{"description":"Erro interno do servidor","content":{"application/json":{"schema":{"type":"object"}}}}}}
 >
-  
 </StatusCodes>

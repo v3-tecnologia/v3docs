@@ -1,14 +1,15 @@
 ---
 id: config-audio
 title: "Configure audio"
-description: "Configures global device audio."
+description: "Contract for the `CONFIG_AUDIO` order type."
 sidebar_label: "Configure audio"
 hide_title: true
 hide_table_of_contents: true
-api: H4sIAAAAAAAAA+1XUW/bNhD+K4SeNsCxnXYFCr+lSbYaK+agSfZiGwVNnW02MqmRlBtX0H/fHUnbkqWk6YC9bH2xKfF4vPvuu9NdmaRghZG5k1olo+RSq6VcFQYsW2V6wTOWwlYKYLxIpe4nvSTnhm/AgbHJaFqeHL8KwuMrFJT0IudujWuFR/Ap6PokU3xl4K9CGkiTkTMF9BIr1rDhyahM3C4nYeuMVKukquZBGKx7p9MdSTQvveG7TPOULbVh2qRgmDDA/Wb7GqGVA+VIC8/zTAovOPhsSVXZtkIvPoNwDUXTxN9iEzQsNzoH4yRYOhPftyz8IK1jesmkSuVWpgXCGkSZ02wBwV5I+zN1zcU6OiEVc2sE3hi+Y9IyvEqAtZCSGsgBf5TLdhSTaKsXJeQdbOy3fKjFMSpouSO0MZB5gChmLbcmfoHOSDJFLiVaTUGI0WLOcPGAMUS/xkumtCMf0H9Ie0wrIKdWoMCQ70gwpzd4l+BZcGrDHz+AWiF/Rm+G+CjV/vF175QjTVq2WMkdZzYHgSYKgpxwDSCTnu9B0EmXQT1PQmIkp9CB4osM0pqKhdYZcEW2hsz6U2cFZcVBQhWbBRgkPIrAI9/kdNO0piswuHn67bCaV3v7Tx3/GAKB6HZ6G9HD2/Bq4sTl5I9fx799uri/Gk+SeVU1TTnye3qwuXGiVRy+bfn+Eiw4uVY2gPdq+KqDbN4Di0TzHKul+ItT+qlkPUT7O+kfas1RqpYHLZDRx7WBZVdtUA9NTiIWujACunQ8bYevuS1567grOlIiohl2W+cOhNoTvzrJkA4JH8ZfhsP2XWO15ZlM92Xhn0dM6LSD5NfGEB9orwOAFByXWfvU+2LD1RmSKCWKMvBK6iJdYIawkNVZNll6ijctzLVEz0zXV6wF2LzX6Ui4pMegv+p7UiCdshRX3DHBC6r/9NYb/FyE39/d3cQAn4BDJq7AH47l7EXgBNkXcCUy4byt915hlV9rI79C+oMG/wcavOkuCAgO9Q0WzBbLUHDiBx/+83wgu0AURrqdR+kil7/D7qKgpm46J9cJNR/1MX7oiBDYZZ3tWyzHV9RXhI8XtavYaqw1Cebaf1f8tDFKBmHOsIPyMHBUg/i5JwuIdKFBKQxyIFk7l9vRYIDk48r1t68tV+lCP/aF3gy25z4me7tviYQhqnXryzDurBEb//GPA8874AYJfqcfoEYd7g96jIjbH4/DzfW/22vRULbUIWeU44JSrTrl2y3iQ0NcbMkkhTp09QJwelErXG20w/ZdYbALQcdsj0S+cJPSPhJxQy1NoGgMRo8hqHEA8EJxOPC6gcae2B/0a232JExJFzdjfElRCyYO+8P+ue/6Me7ISfIoIt5uzBvelcci84JZNwLv4NEN8oxL3717zpSRa9M40xKxRvXx9jgirombKFiWC27h3mRVRa/RV0NZgMstN5KCFwZqaWMglzyz8Iz9P32M49zPrD53dxq9Z56i6QbbsYKecPmAPKzP5Z4kkcVkTdi/DHee3ZGW4/lWka56+xMXQkDunpWt5+/N5PYOhRdxvt/4ip4Y/oWGVvwdJeVMMTaLsM6SEZvSC8bK8Ed75CPtzBqZMkt6R5FjztRUNNQEuZhMJOTTqblbzy0SeTs87lf75Tws/DOuK+KED6KvHd6pMsm4WhV8Rc4GUKgm8FhRjtWCMO3tF7WK0AznSbEJgaBfCkvnibIMpaiqDvJh68kThwIXpIlcNML9DUJhlGlHEgAA
+api: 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
 sidebar_class_name: "post api-method"
 info_path: i18n/en/docusaurus-plugin-content-docs/current/openapi/order/orders-api
 custom_edit_url: null
+generated: order-contract
 ---
 
 import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
@@ -29,12 +30,9 @@ import Heading from "@theme/Heading";
   path={"/devices/{device_id}/orders"}
   context={"endpoint"}
 >
-  
 </MethodEndpoint>
 
-
-
-Configures global device audio.
+Contract for the `CONFIG_AUDIO` order type.
 
 <Heading
   id={"request"}
@@ -47,20 +45,17 @@ Configures global device audio.
 <ParamsDetails
   parameters={[{"description":"Device ID","in":"path","name":"device_id","required":true,"schema":{"type":"string"}}]}
 >
-  
 </ParamsDetails>
 
 <RequestSchema
   title={"Body"}
-  body={{"description":"Payload for order creation","required":true,"content":{"application/json":{"schema":{"type":"object","required":["orders"],"properties":{"orders":{"description":"List of individual orders to be created.\nEach order in the array is processed independently.","type":"array","items":{"type":"object","required":["parameters","type"],"properties":{"correlation_id":{"description":"Optional identifier for request tracking.\nIf not provided, one is generated automatically.","maxLength":50,"minLength":3,"type":"string"},"parameters":{"description":"Data specific to the order type.","type":"array","items":{"type":"object","title":"Configure audio","properties":{"enabled":{"type":"boolean"},"globalVolume":{"type":"number"}}},"example":[{"enabled":true,"globalVolume":80}]},"type":{"description":"Requested order type.","type":"string","enum":["CONFIG_AUDIO"]}}}}},"example":{"orders":[{"type":"CONFIG_AUDIO","parameters":[{"enabled":true,"globalVolume":80}]}]}}}}}}
+  body={{"description":"Payload for order creation","required":true,"content":{"application/json":{"schema":{"type":"object","required":["orders"],"properties":{"orders":{"type":"array","description":"List of orders to be processed.","items":{"type":"object","required":["type","parameters"],"properties":{"type":{"type":"string","description":"Requested order type.","enum":["CONFIG_AUDIO"]},"correlation_id":{"type":"string","description":"Optional identifier used to track the order."},"parameters":{"type":"array","description":"Parameters specific to this order type.","items":{"type":"object","title":"Configure audio","required":[],"properties":{"enabled":{"type":"boolean"},"globalVolume":{"type":"number"}}},"example":[{"enabled":false,"globalVolume":0}]}}}}}},"example":{"orders":[{"type":"CONFIG_AUDIO","correlation_id":"CMD_CONFIG_AUDIO_001","parameters":[{"enabled":false,"globalVolume":0}]}]}}}}}
 >
-  
 </RequestSchema>
 
 <StatusCodes
   id={undefined}
   label={"Responses"}
-  responses={{"202":{"description":"Order sent for creation","content":{"application/json":{"schema":{"properties":{"orders":{"items":{"properties":{"correlation_id":{"description":"Order correlation identifier","type":"string"},"href":{"description":"Link to the order resource","type":"string"},"id":{"description":"Order ID","type":"string"},"status":{"description":"Order status","type":"string"}},"type":"object"},"type":"array"}},"type":"object"}}}},"400":{"description":"Invalid request","content":{"application/json":{"schema":{"properties":{"code":{"description":"Error code","type":"string"},"detail":{"description":"Human-readable error description","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Error source, e.g. the field that caused the error"},"status":{"description":"HTTP status code","type":"integer"},"title":{"description":"Human-readable error title","type":"string"}},"type":"object"}}}},"401":{"description":"Unauthorized","content":{"application/json":{"schema":{"properties":{"code":{"description":"Error code","type":"string"},"detail":{"description":"Human-readable error description","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Error source, e.g. the field that caused the error"},"status":{"description":"HTTP status code","type":"integer"},"title":{"description":"Human-readable error title","type":"string"}},"type":"object"}}}},"500":{"description":"Internal server error","content":{"application/json":{"schema":{"properties":{"code":{"description":"Error code","type":"string"},"detail":{"description":"Human-readable error description","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Error source, e.g. the field that caused the error"},"status":{"description":"HTTP status code","type":"integer"},"title":{"description":"Human-readable error title","type":"string"}},"type":"object"}}}}}}
+  responses={{"202":{"description":"Order sent for creation","content":{"application/json":{"schema":{"type":"object"}}}},"400":{"description":"Invalid request","content":{"application/json":{"schema":{"type":"object"}}}},"401":{"description":"Unauthorized","content":{"application/json":{"schema":{"type":"object"}}}},"500":{"description":"Internal server error","content":{"application/json":{"schema":{"type":"object"}}}}}}
 >
-  
 </StatusCodes>

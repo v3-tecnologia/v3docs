@@ -1,14 +1,15 @@
 ---
 id: close-stream
 title: "Close stream"
-description: "Stops media streaming from a camera."
+description: "Contract for the `CLOSE_STREAM` order type."
 sidebar_label: "Close stream"
 hide_title: true
 hide_table_of_contents: true
-api: H4sIAAAAAAAAA+1XUW/bNhD+KwSfNkC1nXZ98VuaBmiwDAmS9Mk2CoY622wkUiMpN56g/947ko5lS8nSYU9bX2yKPB7vvvuOvGt4Dk5aVXllNJ/yW28qx0rIlWDOWxCl0iu2tKZkgklRghUjnvFKWBx7sI5PZ82Rjo+wURLYxUcUVDRRCb/GscYt+JWH5S8qxykLf9bKQs6n3taQcSfXUAo+bbjfViSMNqABvG0XURic/2DyLUkcHnottoUROVsay4zNwTKJ1ofF/jHSaA/akxZRVYWSQXD81ZGqpm+Fuf8K0h8omvFwiuNoWGVNBdYrcLQnzfcsvFTOM7NkSudqo/JaFNFQx7xh9xDthXw01+dCrpMTSjO/BiasFVumHMOjJDgHOamBCvBH+2JLMUm2BlFC3kPp/s6HThyTgp470lgLRQCIYtZz6yoM0BlFpqilQqspCClazFshHzCG6NfFkmnjyQf0H/KMGQ3k1Ao08gp9Z6L2psSzpCiiU6V4vAS9Qv5M30/wU+nd57vsmCOHtOyxUnikdAUSTZQEOeEaQSY9P4KgV76gibPCOEhpcgQspsoAlDjZs+ssJFUHPd5zrEXX4FGUFZ06S3r4hLeLdid7rPUmoo+QDrqYNKNaXZdk79nl1e35l9u7m/PTP/iibQ/P3JN69oTGwY7ejdAxcafNgquMdhGKt5O3A1QKpjoEIjCok8CvTtjnUvEplj9I7niT7KVejFPG1xaWQ5mvHw4Zh1iY2koY0vG8HeFG7ck7L3w9QPiEZlztcyo7onV7xP8BiRDG3yaT/lkXeiMKle+S/p9HTJp8gM3n1hIfaG0AgBy8UEV/16e6FPoNkigX9wUwCEq6IkNgxrCQ1UVxtQxcPrSwMgo9s0NvVA+wRTboSDwkYzBajQIpkE5FjiPh8Y2t6Xan2WDwSxH+dHd3nQJ8BA6ZuIKwOV1WrwInyr6CK4kJJ329nzXe4Wtj1V+Q/6TB/4EG74cvBASHqgIHdoPXUHTiJx/+83wgu0DWVvltQOm0Ur/D9rSmkm22INcJtRD1C3zouKQa6s1TDeXFigqI+HhRBYU1xdqQYGXCuxJ6iSkfxy7CjZundqIdp+eeLCDSxUqktsgBvva+ctPxGMkntB9t3jmh83vzOJKmHG9OQkx2dt8SCWNUu9Y3sZlZIzbh8U/tzAcQFgl+Zx6gQx0RNgaMiNs3+9bl/F8qqqi3WpqYHNoLSTnVHhPrFoGgXizVXopiGotzCdiEYGtnoTQeq3CNIaglbXMZiXwTNqd1ZFxJtUvkYkI9Y4hequODUKrxg26g7iUVAqNOtXwVm53T6wucpPBEEyejyegkFO8YYCQfeZSgPaqvD1xr9lfJa5vWhLGHRz+uCoHRxFMDPZpEq1lqTolD026fuu/11kRDFGyae+Hgsy3alqbRW0uEx+FGWEXJEztj5WiMBF6KwsELTvxyk9qHX1m3gR40ekcyTW0KVl41feHwASnXbbADTRJhyZq4fhbPfHNHWvb7e/dxm+12nEoJlX9Rtpuq11e3dyh8nxr1Mlze3Ipv1CTh75Q3c83YPME651M2ownGmvhHa+QjrcwPkmLOs73IPj06Kg7URDmkQNQ0mfP9SrsbLuIgfOO4pXiHAIUrIBjc8ELoVS1W5Eh0mFJbpIthn/SEV7YbdBL7MFRHd0YEmX4J8sEdTRNvlLZ9ko9Lz+54uqeiNBGHOrHvYLiMAfERAAA=
+api: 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
 sidebar_class_name: "post api-method"
 info_path: i18n/en/docusaurus-plugin-content-docs/current/openapi/order/orders-api
 custom_edit_url: null
+generated: order-contract
 ---
 
 import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
@@ -29,12 +30,9 @@ import Heading from "@theme/Heading";
   path={"/devices/{device_id}/orders"}
   context={"endpoint"}
 >
-  
 </MethodEndpoint>
 
-
-
-Stops media streaming from a camera.
+Contract for the `CLOSE_STREAM` order type.
 
 <Heading
   id={"request"}
@@ -47,20 +45,17 @@ Stops media streaming from a camera.
 <ParamsDetails
   parameters={[{"description":"Device ID","in":"path","name":"device_id","required":true,"schema":{"type":"string"}}]}
 >
-  
 </ParamsDetails>
 
 <RequestSchema
   title={"Body"}
-  body={{"description":"Payload for order creation","required":true,"content":{"application/json":{"schema":{"type":"object","required":["orders"],"properties":{"orders":{"description":"List of individual orders to be created.\nEach order in the array is processed independently.","type":"array","items":{"type":"object","required":["parameters","type"],"properties":{"correlation_id":{"description":"Optional identifier for request tracking.\nIf not provided, one is generated automatically.","maxLength":50,"minLength":3,"type":"string"},"parameters":{"description":"Data specific to the order type.","type":"array","items":{"type":"object","title":"Close stream","required":["cam"],"properties":{"cam":{"description":"Camera identifier","type":"string"}}},"example":[{"cam":"0"}]},"type":{"description":"Requested order type.","type":"string","enum":["CLOSE_STREAM"]}}}}},"example":{"orders":[{"type":"CLOSE_STREAM","parameters":[{"cam":"0"}]}]}}}}}}
+  body={{"description":"Payload for order creation","required":true,"content":{"application/json":{"schema":{"type":"object","required":["orders"],"properties":{"orders":{"type":"array","description":"List of orders to be processed.","items":{"type":"object","required":["type","parameters"],"properties":{"type":{"type":"string","description":"Requested order type.","enum":["CLOSE_STREAM"]},"correlation_id":{"type":"string","description":"Optional identifier used to track the order."},"parameters":{"type":"array","description":"Parameters specific to this order type.","items":{"type":"object","title":"Close stream","required":["cam"],"properties":{"cam":{"type":"string"}}},"example":[{"cam":"example"}]}}}}}},"example":{"orders":[{"type":"CLOSE_STREAM","correlation_id":"CMD_CLOSE_STREAM_001","parameters":[{"cam":"example"}]}]}}}}}
 >
-  
 </RequestSchema>
 
 <StatusCodes
   id={undefined}
   label={"Responses"}
-  responses={{"202":{"description":"Order sent for creation","content":{"application/json":{"schema":{"properties":{"orders":{"items":{"properties":{"correlation_id":{"description":"Order correlation identifier","type":"string"},"href":{"description":"Link to the order resource","type":"string"},"id":{"description":"Order ID","type":"string"},"status":{"description":"Order status","type":"string"}},"type":"object"},"type":"array"}},"type":"object"}}}},"400":{"description":"Invalid request","content":{"application/json":{"schema":{"properties":{"code":{"description":"Error code","type":"string"},"detail":{"description":"Human-readable error description","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Error source, e.g. the field that caused the error"},"status":{"description":"HTTP status code","type":"integer"},"title":{"description":"Human-readable error title","type":"string"}},"type":"object"}}}},"401":{"description":"Unauthorized","content":{"application/json":{"schema":{"properties":{"code":{"description":"Error code","type":"string"},"detail":{"description":"Human-readable error description","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Error source, e.g. the field that caused the error"},"status":{"description":"HTTP status code","type":"integer"},"title":{"description":"Human-readable error title","type":"string"}},"type":"object"}}}},"500":{"description":"Internal server error","content":{"application/json":{"schema":{"properties":{"code":{"description":"Error code","type":"string"},"detail":{"description":"Human-readable error description","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Error source, e.g. the field that caused the error"},"status":{"description":"HTTP status code","type":"integer"},"title":{"description":"Human-readable error title","type":"string"}},"type":"object"}}}}}}
+  responses={{"202":{"description":"Order sent for creation","content":{"application/json":{"schema":{"type":"object"}}}},"400":{"description":"Invalid request","content":{"application/json":{"schema":{"type":"object"}}}},"401":{"description":"Unauthorized","content":{"application/json":{"schema":{"type":"object"}}}},"500":{"description":"Internal server error","content":{"application/json":{"schema":{"type":"object"}}}}}}
 >
-  
 </StatusCodes>

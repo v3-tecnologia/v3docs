@@ -1,14 +1,15 @@
 ---
 id: delete-wifi
 title: "Delete Wi-Fi"
-description: "Removes a Wi-Fi network from the device by SSID."
+description: "Contract for the `DELETE_WIFI` order type."
 sidebar_label: "Delete Wi-Fi"
 hide_title: true
 hide_table_of_contents: true
-api: H4sIAAAAAAAAA+1XUXPbNgz+Kzw+bXeKnbTri9/SxV19yy25JL0+2L4eLcE2G4nUSMqJp9N/H0DSsWwpWdrb09YXmxJBEPjwAQJqnoFNjSyd1IqP+A0UegOWCfZZnnyQTIF70OaeLY0umFsDy2AjU2CLLbu9nVwMeMJLYUQBDozlo2l9pO8iiE8uUFDSi1K4Na4VHsGnoO2LzPCVgT8raSDjI2cqSLhN11AIPqq525YkbJ2RasWbZh6Ewbr3OtuSxOGl12Kba5GxpTZMmwwMSw0Iv9m9JtXKgXKkRZRlLlMvOPxqSVXdtUIvvkLqDhRNub/FcjSsNLoE4yRYOhPfdyy8lNYxvWRSZXIjs0rkwVDLnGYLCPZCNpipsUjX0QmpfASEMWLLpGV4VQrWQkZqoAT8US7fUkyirV6UkHdQ2H/yoRXHqKDjTqqNgdwDRDHruHXlF+iMJFPkUqLVFIQYLeaMSO8xhujXZMmUduQD+g9ZwrQCcmoFCgz5zkTldIF3pSIPThXi8RLUCvkzeneKj1LtHt8mxxw5pGWHlcIJZktI0cSUICdcA8ik51sQdNLl4Ime42Uha/gxbtb2oXWYYZROZErmFfGORw36BI+iKOm66U4n/42A/SPo4M282Z07vuwmhABx7fUz3oJXqKogNlyML8d34y+fJx8mfN40h9fviT19QqR9oFMUnjF2p9iALbWyAaw3p296mOWNtsgqT6hWPr86f5/LzKfQfiPXQ2HZS7VI341ewtcGln2FQN0fEhCx0JVJexiALHzWDl9gO/LWCVf18D+iGXa7TEuOWN4cpUOPhA/jL6en3bsmaiNyme1qwPdHLNVZD6/HxhAfaK8HgAyckHn31MeqEOoESZSJRQ4MvJK2SB+YISxkdZ5fLT2vDy0stUTPTN8nqwPYPOl1JFySMBisBp4USKc8w5VwLBUVFXt66w1+KcIf7+6uY4CPwCETV+APx9r1KnCC7Cu4Eplw1tX7SWFJX2sj/4LsBw3+DzR4118QEBxqEiyYDZah4MQPPvzn+UB2QVoZ6bYepfNS/g7b84o6uOmcXCfUfNQnmR8OqBM6ecBPKt0gVtRLhG8XtabYXqw1yZXaf1b8ZDHiwzBT2GH9NFw0w/i1JwOIc6EpqQxSgK+dK+1oOETuCeUGm7dWqGyhHwepLoabMx+Sndm3xMEQ1LbxdRht1giN//bH4eY9CIP8vtP30GKO8Ac9RETtm/0gM/732ysaupY6pIlyIqXsao4pdouY0JAWuzBJ0Q1dewo4nagVrgqNza1UGN8qpWM2IZEHYTLaR+4V1MUEVsYAJAyBjA2+F4rNv9cNNNbElmDQaqOvwhR0fk1eUqSCiaeD08GZ7+ox1khD8iiifNR4H7hW74vK90y2EXoHj25Y5gKDjBZ41tSRbdM4wRK1Ru1hdj8QromdKFjXC2Hhk8mbhl6j54bSAJcbYSSlVBifpaU1hnMpcgsvOPTTTRzefmbtKbvX6B33FM0y2I9V9ITLe2Riewr3lIk8JmvC/q/hzpM70rI/36nSTbI7cZ6mULoXZdsZfH11e4fCizjNF76kcyMeaETF3xGvZ4qxWYR1xkdsSi8Yq8Mf7ZGPtDNr58qMJ3uJfda0NBxoCXKUTkFTO6NmfC/V7JbzsPDPuG4o9D5Wvkh422ueC7WqxIp8Cr5T8otYOvZlgaBLdotW6h9G7aiqBLzpl9DvPVHXoeY0zZN82Hr2xFMlC9LEIRrV/gYu+G+eLRIAAA==
+api: H4sIAAAAAAAAA+1ZzXIbNxJ+FdScbBZFUs7mwhsj0glrtZLKZDYHWcUCZ0ASEQaYBTAjKSw+jGsPOfm0tZe98sW2G5jh/IpxJUfbB5sDdDca3V83PsD7IGIm1DyxXMlgHMxkxilJY0oEN5aSiJFQxVRGypCEakrYMwvT4+/HfysiFYm4SZThlmeKcBnxkEZq8FFe0YgWeiRRYMQwjbbSmKAly0ELBRJqj58zxk0fv9T4o3zT603ADnhDNfmFX7znvV6f9HofWKwyVhuagYNgP6q54acWSoANCyZ4TLcsbo5mx88RU4VlLmGYavj8KHu9KyU3fJtq6neZMM2P/8GtefHGNGwq4wZ+dc+CvqDSiUXgrHnNxvFTGvFXbDDCMiZtW45qmwvEyiqNCfMzE5tSwX8rDWy4jp+oZr3e20HQDzCTMbNMm2B8v29A4Ofr+RQdn7KMhwykOY5CpnbwW4IefEVubsUjGNLsXynXLArGVqesH5hwx2IajPeBfUlQ2FjN5TY4HB68MDP2BxW9oESopIWt4U+aJJAdik4MfzXoyb5tSq1/ZaGtLXofKB3hTsB6ohWky3JmUCcfL7Wp1vQFlGMu55bFMHUJH/S5+BiN+o1YXBdFYHLoQET/ywyOoHVpCEVos5iAEoDeFODHWcB6UUYgc/xEwL2QGYPzmBOlocygaljC4C8IBKaGe1/O79jN1dLY2rxXb+agHzCZxmhiOrueLWerX+bv56hc3/YtRo441UMfkqQ1Ey4zmPEOow1t94MKkiebcNwd33CmffCvmdwCmsbfuegXX9+PDnVk/oW8uQ1cmISFsGxIKlYrEVaS3W5cAVhuBS40ZQKkfI8ByWYK6hE2xgejvvJiAdWjNsTu0M57TiSzT0o/Ele/aL40fCqMw8PB/4H8PNM4EX6FrpIoQH1/ik41k+1kBVf/mK5Go8tW1cOaD37JegG7AWin0ngn3o3edeyyLAffYBD++UcBfhoykBg4n76wyl+r31PK6gJtYNa9nOe4w1NJ+6PMKdQdHbQTAiD5Y3Pn1AWXj6ZtYQZ1rtnxd3cwaDhItSn96MNJqfF8hfwrsrM2MePhcKvERjBmB9l3Bo7TtXoewEk5zC6Hvgeb4f7UjA9DH7Lh3v2LI7WWUo/eTrNNR5fG9Iuu7t2sh3LA1yd8Q6uzace+F268hMabu9nNdH7zY5948E775P1kfo3/LmY3yz65+3B7NVssZtPZ9G1HgP/Yl7aEg/rfRqO2d1cIz+P/IpcKU0M2l9nxk+BAav48jEPgPx2LIqfYOiAwrVUniiJmKRdt3an78h4KtkUGJc4aMirVoXOCCpH3vLqTieKwOf1Fee84LvgWTzvvQQ3HfaJICB1NETgK3O8UnBmcA8spMnDqetz8tFzeVfaFnm7BV/TMN+6mieXxs03FFwXnVaBcts3eYMBpilTrN/oNE18bJr7vah4zMEFcnKRLHDC9DPqF/gaOrwkc6B0e59y+uFhNEv539jJJkdfeP2AALN0i7XLMVDq+jtF0gJgjTQs1o5ZdSPZ04Q5vWPj5wrxTF3Btk7gw8upcgTSFyY4aEqcC7tWCkfKOhblCSgkoNKDnaeMjAx8bxvtBRkXK/vQiuEOgljuFW4GruGPLeGMcB2d4SoBR01nBZ1MN0A0K4gM+U9mmPW6pItYLrCCPx2rE9/7KumPUBzK/tP7A4AasyVI9MlnmlTpFl1cszA/lBXXmqXiDdbcI9ukW1LhVJ9QYYP41EX9nKAtt3x7BQSiAmpaFm35drSEBF8jzCqijNptVjPfPLVvhqwakLlxBKJWMwGO4Q8GOivkN18a+NumVK7NonYaWZ6AItH8FfQgrI79P7IO1UOHjCvDkOl/pZ/gSCpAGwoYrcLNyguVTglWWilW8zpdobDpSMeVyBXt3zaiWCqXr31pZFSpRHbM8ZiqtbPLV+OIAoHEtSs+2Qq2p+KcSKULrFID69gAAzM6j1tCycX0GFIePJq1nFJ98ZvVF3diNB/NJcKMEYLM5ys0d5Mj3I6+c0PARktcUhOYqo8Y6vvSqUpmCym1IZec3H1IdrWQar/GQqAwLlUarmNpwt2rENNIAIN0oqnxQNtxmEeCw00rjk58uba5iz88WkPgyqWp1dLiCYQFIR2ydbk8xg+ZQi5PDGitOUmwrNsXTH0wKJbfF16FjX9VwxPR5ZRLGotVjvHPazYBpGvHUrIr+NGqea843i43aNa/XPXnoqAaD5wuUv4PbaWsPpzUm06l/n0BtaM4bVTz+UWwT+0OTIEwcW/KEBYjCj7ckf5M4fsLTGfkCdBN84tSEki007PwdIn+Vc0/VylQfho07y/OHHvc+ZMjkbh5UkzIajAaXSBPwCIupY2l5IK80h7WkyvI7bPPVq/KW+e0R/at4RM+xbYFeDcE/oBwAHMdh9jn3uQ+yS4cTR4Dg17j6bl4+W++QMIH0fr+mhv2sxeGAw0BENNLJB2RnAL81Qhef67nJq29DhWFngPjmQ/6095a0XvU73S84kXypUEL46Tlj6b2r45xflZzyyi98sfTP04V+6+6DHcRrTMKQJfasbJVZ3t0uliC8zv/3IHYXJWhtT67BPXlflQuEI4VuDJuZ3KaAYJj3NpHs0ZwqljQQXeoXPyoPrPVoNFik3wf+jbvq1NjvPceErBbyfupVjRNz9dKYG3yr/T9pC3a9rRsAAA==
 sidebar_class_name: "post api-method"
 info_path: i18n/en/docusaurus-plugin-content-docs/current/openapi/order/orders-api
 custom_edit_url: null
+generated: order-contract
 ---
 
 import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
@@ -29,12 +30,9 @@ import Heading from "@theme/Heading";
   path={"/devices/{device_id}/orders"}
   context={"endpoint"}
 >
-  
 </MethodEndpoint>
 
-
-
-Removes a Wi-Fi network from the device by SSID.
+Contract for the `DELETE_WIFI` order type.
 
 <Heading
   id={"request"}
@@ -47,20 +45,17 @@ Removes a Wi-Fi network from the device by SSID.
 <ParamsDetails
   parameters={[{"description":"Device ID","in":"path","name":"device_id","required":true,"schema":{"type":"string"}}]}
 >
-  
 </ParamsDetails>
 
 <RequestSchema
   title={"Body"}
-  body={{"description":"Payload for order creation","required":true,"content":{"application/json":{"schema":{"type":"object","required":["orders"],"properties":{"orders":{"description":"List of individual orders to be created.\nEach order in the array is processed independently.","type":"array","items":{"type":"object","required":["parameters","type"],"properties":{"correlation_id":{"description":"Optional identifier for request tracking.\nIf not provided, one is generated automatically.","maxLength":50,"minLength":3,"type":"string"},"parameters":{"description":"Data specific to the order type.","type":"array","items":{"type":"object","title":"Delete Wi-Fi","properties":{"ssid":{"description":"Wi-Fi network SSID to delete","type":"string"}}},"example":[{"ssid":"GuestNetwork"}]},"type":{"description":"Requested order type.","type":"string","enum":["DELETE_WIFI"]}}}}},"example":{"orders":[{"type":"DELETE_WIFI","parameters":[{"ssid":"GuestNetwork"}]}]}}}}}}
+  body={{"description":"Payload for order creation","required":true,"content":{"application/json":{"schema":{"type":"object","required":["orders"],"properties":{"orders":{"type":"array","description":"List of orders to be processed.","items":{"type":"object","required":["type","parameters"],"properties":{"type":{"type":"string","description":"Requested order type.","enum":["DELETE_WIFI"]},"correlation_id":{"type":"string","description":"Optional identifier used to track the order."},"parameters":{"type":"array","description":"Parameters specific to this order type.","items":{"type":"object","title":"Delete Wi-Fi","required":[],"properties":{"ssid":{"description":"SSID of the WiFi network to delete","type":"string"}}},"example":[{"ssid":"example"}]}}}}}},"example":{"orders":[{"type":"DELETE_WIFI","correlation_id":"CMD_DELETE_WIFI_001","parameters":[{"ssid":"example"}]}]}}}}}
 >
-  
 </RequestSchema>
 
 <StatusCodes
   id={undefined}
   label={"Responses"}
-  responses={{"202":{"description":"Order sent for creation","content":{"application/json":{"schema":{"properties":{"orders":{"items":{"properties":{"correlation_id":{"description":"Order correlation identifier","type":"string"},"href":{"description":"Link to the order resource","type":"string"},"id":{"description":"Order ID","type":"string"},"status":{"description":"Order status","type":"string"}},"type":"object"},"type":"array"}},"type":"object"}}}},"400":{"description":"Invalid request","content":{"application/json":{"schema":{"properties":{"code":{"description":"Error code","type":"string"},"detail":{"description":"Human-readable error description","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Error source, e.g. the field that caused the error"},"status":{"description":"HTTP status code","type":"integer"},"title":{"description":"Human-readable error title","type":"string"}},"type":"object"}}}},"401":{"description":"Unauthorized","content":{"application/json":{"schema":{"properties":{"code":{"description":"Error code","type":"string"},"detail":{"description":"Human-readable error description","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Error source, e.g. the field that caused the error"},"status":{"description":"HTTP status code","type":"integer"},"title":{"description":"Human-readable error title","type":"string"}},"type":"object"}}}},"500":{"description":"Internal server error","content":{"application/json":{"schema":{"properties":{"code":{"description":"Error code","type":"string"},"detail":{"description":"Human-readable error description","type":"string"},"source":{"allOf":[{"properties":{"pointer":{"type":"string"}},"type":"object"}],"description":"Error source, e.g. the field that caused the error"},"status":{"description":"HTTP status code","type":"integer"},"title":{"description":"Human-readable error title","type":"string"}},"type":"object"}}}}}}
+  responses={{"202":{"description":"Order sent for creation","content":{"application/json":{"schema":{"type":"object"}}}},"400":{"description":"Invalid request","content":{"application/json":{"schema":{"type":"object"}}}},"401":{"description":"Unauthorized","content":{"application/json":{"schema":{"type":"object"}}}},"500":{"description":"Internal server error","content":{"application/json":{"schema":{"type":"object"}}}}}}
 >
-  
 </StatusCodes>
