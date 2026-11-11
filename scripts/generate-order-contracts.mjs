@@ -4,7 +4,82 @@ import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import pako from "pako";
 
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
 let baseApiJsonCache = null;
+let baseYamlCache = null;
+
+function getBaseYaml() {
+  if (baseYamlCache) return baseYamlCache;
+  baseYamlCache = YAML.parse(readFileSync(join(root, "examples/order.yaml"), "utf8"));
+  return baseYamlCache;
+}
+
+function resolveRef(ref, definitions) {
+  if (!ref || !ref.startsWith("#/definitions/")) return null;
+  const refName = ref.replace("#/definitions/", "");
+  return definitions[refName];
+}
+
+function resolveAllRefs(schema, definitions) {
+  if (!schema) return schema;
+  
+  // Handle primitives
+  if (typeof schema !== "object") return schema;
+  if (Array.isArray(schema)) {
+    return schema.map(item => resolveAllRefs(item, definitions));
+  }
+  
+  // Clone object
+  const resolved = { ...schema };
+  
+  // Resolve $ref
+  if (resolved.$ref) {
+    const refSchema = resolveRef(resolved.$ref, definitions);
+    if (refSchema) {
+      const merged = { ...refSchema };
+      delete merged.$ref;
+      return resolveAllRefs(merged, definitions);
+    }
+  }
+  
+  // Resolve allOf by merging
+  if (resolved.allOf && Array.isArray(resolved.allOf)) {
+    const merged = { ...resolved };
+    delete merged.allOf;
+    
+    for (const item of resolved.allOf) {
+      const resolvedItem = resolveAllRefs(item, definitions);
+      Object.assign(merged, resolvedItem);
+    }
+    return resolveAllRefs(merged, definitions);
+  }
+  
+  // Recursively resolve nested properties
+  if (resolved.properties && typeof resolved.properties === "object") {
+    resolved.properties = Object.fromEntries(
+      Object.entries(resolved.properties).map(([key, prop]) => [
+        key,
+        resolveAllRefs(prop, definitions),
+      ])
+    );
+  }
+  
+  // Recursively resolve items
+  if (resolved.items) {
+    resolved.items = resolveAllRefs(resolved.items, definitions);
+  }
+  
+  // Recursively resolve oneOf/anyOf/allOf arrays
+  if (resolved.oneOf && Array.isArray(resolved.oneOf)) {
+    resolved.oneOf = resolved.oneOf.map(item => resolveAllRefs(item, definitions));
+  }
+  if (resolved.anyOf && Array.isArray(resolved.anyOf)) {
+    resolved.anyOf = resolved.anyOf.map(item => resolveAllRefs(item, definitions));
+  }
+  
+  return resolved;
+}
 
 function getBaseApiJson() {
   if (baseApiJsonCache) return baseApiJsonCache;
@@ -29,6 +104,11 @@ function getBaseApiJson() {
 
 function generateCustomApiField(orderTypeName, orderTypeTitle, orderTypeProperties) {
   const baseJson = getBaseApiJson();
+  const yaml = getBaseYaml();
+  const definitions = yaml.definitions || {};
+  
+  // Resolve all references in orderTypeProperties
+  const resolvedProperties = resolveAllRefs({ properties: orderTypeProperties }, definitions).properties;
   
   // Create a custom API JSON with only the specific order type
   const customJson = {
@@ -72,7 +152,7 @@ function generateCustomApiField(orderTypeName, orderTypeTitle, orderTypeProperti
                           {
                             title: orderTypeTitle,
                             type: "object",
-                            properties: orderTypeProperties
+                            properties: resolvedProperties
                           }
                         ]
                       }
@@ -112,7 +192,6 @@ function generateCustomApiField(orderTypeName, orderTypeTitle, orderTypeProperti
   return encoded;
 }
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourcePath = join(root, "examples/source/order.yaml");
 const ptPath = join(root, "examples/order.yaml");
 const enPath = join(root, "examples/en/order.yaml");
