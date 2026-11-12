@@ -102,13 +102,21 @@ function getBaseApiJson() {
   return baseApiJsonCache;
 }
 
-function generateCustomApiField(orderTypeName, orderTypeTitle, orderTypeProperties) {
+function generateCustomApiField(orderTypeName, orderTypeTitle, orderTypeProperties, sourceDefinitions = {}) {
   const baseJson = getBaseApiJson();
   const yaml = getBaseYaml();
   const definitions = yaml.definitions || {};
   
   // Resolve all references in orderTypeProperties
   const resolvedProperties = resolveAllRefs({ properties: orderTypeProperties }, definitions).properties;
+  
+  // Build example parameters
+  const exampleParams = Object.fromEntries(
+    Object.entries(resolvedProperties).map(([name, schema]) => [
+      name,
+      buildExampleObject(schema, sourceDefinitions),
+    ]),
+  );
   
   // Create a custom API JSON with only the specific order type
   const customJson = {
@@ -167,8 +175,8 @@ function generateCustomApiField(orderTypeName, orderTypeTitle, orderTypeProperti
               orders: [
                 {
                   type: orderTypeName,
-                  correlation_id: "CMD_001",
-                  parameters: [{}]
+                  correlation_id: `CMD_${orderTypeName}_001`,
+                  parameters: [exampleParams]
                 }
               ]
             }
@@ -325,8 +333,14 @@ function buildExampleObject(schema, definitions = {}) {
 }
 
 function operationExample(type, definition, sourceDefinitions = {}) {
+  // Resolve all $ref in definition properties before building example
+  const resolvedProperties = resolveAllRefs(
+    { properties: definition.properties ?? {} },
+    sourceDefinitions
+  ).properties;
+  
   const parameters = Object.fromEntries(
-    Object.entries(definition.properties ?? {}).map(([name, schema]) => [
+    Object.entries(resolvedProperties).map(([name, schema]) => [
       name,
       buildExampleObject(schema, sourceDefinitions),
     ]),
@@ -434,7 +448,7 @@ function generatedPage({ locale, type, title, definition, sourceDefinitions }) {
   );
   
   // Generate custom API field with only this order type
-  const customApiField = generateCustomApiField(type, title, definition.properties || {});
+  const customApiField = generateCustomApiField(type, title, definition.properties || {}, sourceDefinitions);
   
   return [
     "---",
