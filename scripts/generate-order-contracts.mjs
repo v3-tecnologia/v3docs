@@ -345,6 +345,13 @@ function operationExample(type, definition, sourceDefinitions = {}) {
 
 function requestSchema(type, title, definition, sourceDefinitions, locale) {
   const pt = locale === "pt";
+  
+  // Resolve all $ref in definition properties to prevent contamination
+  const resolvedProperties = resolveAllRefs(
+    { properties: definition.properties ?? {} },
+    sourceDefinitions
+  ).properties;
+  
   return {
     type: "object",
     required: ["orders"],
@@ -376,7 +383,7 @@ function requestSchema(type, title, definition, sourceDefinitions, locale) {
                 type: "object",
                 title,
                 required: definition.required ?? [],
-                properties: definition.properties ?? {},
+                properties: resolvedProperties,
               },
               example: [operationExample(type, definition, sourceDefinitions).orders[0].parameters[0]],
             },
