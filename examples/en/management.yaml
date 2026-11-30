@@ -645,6 +645,8 @@ paths:
         If multiple filters are provided, it returns a 400 Bad Request error.
         Pagination is controlled via "page" and "page_size" query parameters, with defaults and limits applied.
         Returns a JSON response containing the paginated devices or an error message.
+        The company_group_id filter uses the device's direct group association;
+        it does not infer a group from teams or fleets. Use it to verify face matching setup.
       parameters:
       - description: 'Page number (default: 1)'
         in: query
@@ -692,11 +694,12 @@ paths:
       consumes:
       - application/json
       description: |-
-        Create handles the HTTP request to create a new device.
-        It parses the request body into a CreateDeviceDTO, validates the input,
-        and calls the device service to create the device. On success, it returns
-        the created device with HTTP 201 status. On error, it returns an appropriate
-        HTTP error status and message.
+        Creates a device. For Vision face matching, provide company_group_id with
+        the operation's internal Company Group ID. Fleet or team membership does
+        not populate this field automatically. The group's teams and recognition
+        scopes must also be configured. This field is optional for general device
+        registration but required to resolve the FACE_MATCH context.
+        See [Management setup](/docs/docs/integracao-e-operacao/api/gerenciamento).
       parameters:
       - description: Device Data
         in: body
@@ -750,6 +753,8 @@ paths:
         If the ID is invalid, it returns a 422 Unprocessable Entity response.
         If the device is not found, it returns a 404 Not Found response.
         On success, it returns the device data with a 200 OK response.
+        Check company_group_id before using FACE_MATCH: it is the device's direct
+        association, not a value inherited from its teams or fleet.
       parameters:
       - description: Device ID
         in: path
@@ -774,7 +779,8 @@ paths:
       consumes:
       - application/json
       description: PatchStatus handles partial updates for device status, ICCID, model
-        and firmware version coming from event processing.
+        and firmware version coming from event processing. This operation does not
+        change company_group_id or configure organizational associations for Vision.
       parameters:
       - description: Device ID
         in: path
@@ -808,11 +814,13 @@ paths:
       consumes:
       - application/json
       description: |-
-        Update handles the HTTP PUT request to update an existing device entity.
-        It parses the device ID from the URL parameters, validates the request body,
-        and updates the device using the provided service. Returns appropriate HTTP
-        status codes and error messages for invalid input, validation errors, or if
-        the device is not found.
+        Updates an existing device. This PUT is not a partial update: send the values
+        of editable fields you want to retain, including company_group_id and fleet_id.
+        Omitted fields are not automatically preserved. The Company Group is not
+        inherited from teams or fleets; removing it can prevent FACE_MATCH preparation.
+        Changing the group changes the team context for new inferences when that
+        association is resolved. To change only the group association, use the Company
+        Group associations operation described in [Management setup](/docs/docs/integracao-e-operacao/api/gerenciamento).
       parameters:
       - description: Device ID
         in: path
@@ -1423,6 +1431,7 @@ paths:
         If both filters are provided, it returns a 400 Bad Request error.
         Pagination is controlled via "page" and "page_size" query parameters, with defaults and limits applied.
         Returns a JSON response containing the paginated teams or an error message.
+        Use company_group_id to check the group's teams used to resolve Vision recognition scopes.
       parameters:
       - description: 'Page number (default: 1)'
         in: query
@@ -1458,11 +1467,12 @@ paths:
       consumes:
       - application/json
       description: |-
-        Create handles the HTTP request to create a new team.
-        It parses the request body into a CreateTeamDTO, validates the input,
-        and calls the team service to create the team. On success, it returns
-        the created team with HTTP 201 status. On error, it returns an appropriate
-        HTTP error status and message.
+        Creates a team. Provide company_group_id to include it in the operation's group.
+        Vision uses the device's Company Group teams for FACE_MATCH; each selected
+        team needs a ready recognition scope. Creating a team does not prepare that
+        scope or automatically associate devices with the group.
+        See [Management setup](/docs/docs/integracao-e-operacao/api/gerenciamento)
+        and [Vision configuration](/docs/docs/integracao-e-operacao/api/visoes).
       parameters:
       - description: Team Data
         in: body
@@ -1516,6 +1526,9 @@ paths:
         If the Id is invalid, it returns a 422 Unprocessable Entity response.
         If the team is not found, it returns a 404 Not Found response.
         On success, it returns the team data with a 200 OK response.
+        Check company_group_id to validate its membership in the operation's group.
+        This association does not prove that the recognition scope is ready
+        or that devices are associated with the same group.
       parameters:
       - description: Team Id
         in: path
@@ -1540,11 +1553,12 @@ paths:
       consumes:
       - application/json
       description: |-
-        Update handles the HTTP PUT request to update an existing team entity.
-        It parses the team Id from the URL parameters, validates the request body,
-        and updates the team using the provided service. Returns appropriate HTTP
-        status codes and error messages for invalid input, validation errors, or if
-        the team is not found.
+        Updates an existing team. This PUT is not a partial update: send name,
+        company_group_id and correlation_id with the values you want to retain.
+        Omitted fields are not automatically preserved. Changing company_group_id
+        changes the teams returned for the affected groups and may affect new
+        FACE_MATCH inferences. This operation does not move devices between groups
+        or prepare recognition scopes.
       parameters:
       - description: Team Id
         in: path

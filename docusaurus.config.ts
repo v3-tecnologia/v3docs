@@ -47,6 +47,9 @@ const config: Config = {
   onBrokenMarkdownLinks: "warn",
   favicon: "img/shared/favicon.png",
   trailingSlash: false,
+  markdown: {
+    mermaid: true,
+  },
   i18n: {
     defaultLocale: "pt",
     locales: ["pt", "en"],
@@ -382,7 +385,7 @@ const config: Config = {
       },
     ],
   ],
-  themes: ["docusaurus-theme-openapi-docs"],
+  themes: ["docusaurus-theme-openapi-docs", "@docusaurus/theme-mermaid"],
 };
 
 export default config;

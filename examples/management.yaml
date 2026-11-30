@@ -673,8 +673,10 @@ paths:
   /management/devices:
     get:
       description: |-
-        Retorna a lista de dispositivos com filtros opcionais por identificador de correlação,
-        ID da frota ou IMEI. Suporta paginação. Apenas um filtro pode ser utilizado por vez.
+        Retorna a lista de dispositivos com filtros opcionais por correlation_id,
+        fleet_id, company_group_id, imei ou license_plate. Apenas um filtro pode ser utilizado por vez.
+        O filtro company_group_id considera o vínculo direto do dispositivo ao grupo;
+        não deduz o grupo pelos times ou pela frota. Use-o para conferir o setup de reconhecimento facial.
       parameters:
       - description: 'Número da página (padrão: 1)'
         in: query
@@ -721,8 +723,13 @@ paths:
     post:
       consumes:
       - application/json
-      description: Cadastra um novo dispositivo com os dados informados no corpo da
-        requisição.
+      description: |-
+        Cadastra um novo dispositivo. Para reconhecimento facial na Vision, informe
+        company_group_id com o ID interno do Company Group da operação. O vínculo
+        com uma frota ou time não preenche esse campo automaticamente.
+        Os times do grupo e seus escopos de reconhecimento também devem estar configurados.
+        O campo é opcional no cadastro geral, mas necessário para resolver o contexto de FACE_MATCH.
+        Consulte o [setup de Gerenciamento](/docs/docs/integracao-e-operacao/api/gerenciamento).
       parameters:
       - description: Dados do dispositivo
         in: body
@@ -766,7 +773,10 @@ paths:
       tags:
       - Dispositivos
     get:
-      description: Retorna os dados de um dispositivo específico pelo ID informado.
+      description: |-
+        Retorna os dados de um dispositivo específico pelo ID informado.
+        Confira company_group_id antes de utilizar FACE_MATCH: o valor é o vínculo
+        direto do dispositivo, não uma herança de seus times ou de sua frota.
       parameters:
       - description: ID do dispositivo
         in: path
@@ -790,7 +800,9 @@ paths:
     patch:
       consumes:
       - application/json
-      description: Atualiza parcialmente o status, o ICCID, o modelo e a versão do firmware do dispositivo.
+      description: |-
+        Atualiza parcialmente o status, o ICCID, o modelo e a versão do firmware do dispositivo.
+        Esta operação não altera company_group_id nem configura vínculos organizacionais para Vision.
       parameters:
       - description: ID do dispositivo
         in: path
@@ -823,8 +835,15 @@ paths:
     put:
       consumes:
       - application/json
-      description: Atualiza os dados de um dispositivo existente com as informações
-        informadas no corpo da requisição.
+      description: |-
+        Atualiza os dados de um dispositivo existente. Este PUT não é uma atualização
+        parcial: envie os valores dos campos editáveis que deseja manter, incluindo
+        company_group_id e fleet_id. Campos omitidos não são preservados automaticamente.
+        O vínculo ao Company Group não é herdado dos times ou da frota; removê-lo
+        pode impedir a preparação de FACE_MATCH. Alterar o grupo muda o contexto
+        de times utilizado em novas inferências quando esse vínculo for resolvido.
+        Para alterar apenas a associação ao grupo, use a operação de associações
+        do Company Group, descrita no [setup de Gerenciamento](/docs/docs/integracao-e-operacao/api/gerenciamento).
       parameters:
       - description: ID do dispositivo
         in: path
@@ -1376,8 +1395,10 @@ paths:
   /management/teams:
     get:
       description: |-
-        Retorna a lista de times com filtro opcional por identificador de correlação.
-        Suporta paginação.
+        Retorna a lista de times com filtro opcional por correlation_id ou company_group_id.
+        Suporta paginação; utilize apenas um filtro por vez.
+        O filtro company_group_id permite conferir os times do grupo usados para
+        resolver os escopos de reconhecimento facial na Vision.
       parameters:
       - description: 'Número da página (padrão: 1)'
         in: query
@@ -1412,7 +1433,13 @@ paths:
     post:
       consumes:
       - application/json
-      description: Cadastra um novo time com os dados informados no corpo da requisição.
+      description: |-
+        Cadastra um novo time. Informe company_group_id para incluí-lo no grupo da operação.
+        A Vision utiliza os times do Company Group do dispositivo para FACE_MATCH;
+        cada time selecionado precisa ter seu escopo de reconhecimento pronto.
+        Criar o time não prepara esse escopo nem associa automaticamente os dispositivos ao grupo.
+        Consulte o [setup de Gerenciamento](/docs/docs/integracao-e-operacao/api/gerenciamento)
+        e a [configuração de Visão](/docs/docs/integracao-e-operacao/api/visoes).
       parameters:
       - description: Dados do time
         in: body
@@ -1456,7 +1483,11 @@ paths:
       tags:
       - Times
     get:
-      description: Retorna os dados de um time específico pelo ID informado.
+      description: |-
+        Retorna os dados de um time específico pelo ID informado.
+        Confira company_group_id para validar sua participação no grupo da operação.
+        Esse vínculo não comprova que o escopo de reconhecimento esteja pronto
+        nem que os dispositivos estejam associados ao mesmo grupo.
       parameters:
       - description: ID do time
         in: path
@@ -1480,8 +1511,13 @@ paths:
     put:
       consumes:
       - application/json
-      description: Atualiza os dados de um time existente com as informações informadas
-        no corpo da requisição.
+      description: |-
+        Atualiza os dados de um time existente. Este PUT não é uma atualização parcial:
+        envie name, company_group_id e correlation_id com os valores que deseja manter.
+        Campos omitidos não são preservados automaticamente. Alterar company_group_id
+        muda os times retornados para os grupos envolvidos e pode afetar novas
+        inferências de FACE_MATCH. A operação não move dispositivos entre grupos
+        nem prepara escopos de reconhecimento.
       parameters:
       - description: ID do time
         in: path
