@@ -4,145 +4,227 @@ sidebar_position: 13
 
 # Notificações
 
-Este documento descreve o sistema de notificações via webhook, uma solução que permite a comunicação em tempo real entre diferentes sistemas através de notificações HTTP. O sistema foi projetado para ser seguro, confiável e fácil de integrar.
+Webhooks permitem receber eventos da plataforma na sua integração sem consultar
+a API continuamente. **A plataforma envia uma requisição HTTP POST para uma URL
+do cliente**; sua aplicação recebe, valida e confirma o recebimento.
 
-:::info[Procurando a API?]
+Existem duas referências diferentes:
 
-Caso queira acessar diretamente a documentação da API de Notificações, [clique aqui](/docs/category/notification-webhook).
+- **[API REST de configuração](/docs/category/notification-webhook):** operações
+  que sua aplicação chama para cadastrar, consultar, alterar e remover URLs.
+- **[Payloads de webhooks](/docs/openapi/webhook-events/webhooks):**
+  mensagens que sua aplicação **recebe**. Cada família possui uma página com
+  headers, schema expansível dos campos e um exemplo JSON sintético.
 
-:::
+## 1. Configurar o recebimento
 
-## O que são Webhooks?
+Disponibilize uma URL HTTPS acessível à plataforma e registre-a na API:
 
-Webhooks são uma forma de comunicação entre sistemas onde um sistema (o remetente) envia automaticamente uma notificação HTTP para outro sistema (o destinatário) quando um evento específico ocorre. É como um "callback" na web - quando algo acontece no sistema remetente, ele "chama" o sistema destinatário para informar sobre o evento.
-
-### Vantagens dos Webhooks
-
-- **Tempo Real**: As notificações são enviadas instantaneamente quando um evento ocorre
-- **Eficiência**: Não é necessário fazer polling constante para verificar por novas informações
-- **Simplicidade**: Implementação simples usando HTTP, um protocolo amplamente suportado
-- **Flexibilidade**: Pode ser integrado com qualquer sistema que suporte HTTP
-
-## Como Funciona o Sistema
-
-### 1. Configuração do Cliente
-
-Para começar a receber notificações, o cliente precisa:
-
-1. Fornecer um endpoint HTTP que receberá as notificações
-2. Configurar um secret key para autenticação
-3. Definir um timeout para as requisições
-
-### 2. Autenticação e Segurança
-
-O sistema utiliza autenticação `HMAC-SHA256` para garantir a segurança das notificações:
-
-1. Cada notificação é assinada usando o secret key do cliente
-2. A assinatura é enviada no header `X-V3-Signature`
-3. O cliente deve validar a assinatura para garantir que a notificação é legítima
-
-####  Como Validar a Assinatura (Lado do Cliente)
-
-```python
-import hmac
-import hashlib
-
-def verify_signature(payload, signature, secret):
-    # Remove o prefixo 'sha256=' se presente
-    if signature.startswith('sha256='):
-        signature = signature[7:]
-    
-    # Calcula a assinatura esperada
-    expected_signature = hmac.new(
-        secret.encode('utf-8'),
-        payload,
-        hashlib.sha256
-    ).hexdigest()
-    
-    # Compara as assinaturas
-    return hmac.compare_digest(signature, expected_signature)
+```bash
+curl -X POST "$BASE_URL/v1/notifications/webhooks" \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Integração da frota",
+    "url": "https://integracao.example.com/v3/events",
+    "event_names": []
+  }'
 ```
 
-### 3. Formato das Notificações
+O cadastro aceita `name`, `url` e `event_names`. **Segredo de assinatura e timeout
+não são campos desse cadastro**; a integração deve utilizar o segredo de
+assinatura configurado para o ambiente.
 
-As notificações são enviadas como requisições HTTP POST com o seguinte formato:
+Não utilize `event_names` como garantia de filtragem da entrega: atualmente,
+URLs cadastradas podem receber eventos de outras famílias. Identifique e
+encaminhe cada evento pelo conteúdo recebido.
+
+```mermaid
+sequenceDiagram
+    participant V3 as Plataforma V3
+    participant Client as Endpoint do cliente
+    participant Queue as Processamento do cliente
+    V3->>Client: POST JSON + assinatura + chave de idempotência
+    Client->>Client: Validar assinatura e verificar duplicidade
+    Client->>Queue: Persistir ou enfileirar de forma durável
+    Client-->>V3: HTTP 200 OK
+    Queue->>Queue: Processar evento
+```
+
+## 2. Entender o envelope e os atributos
+
+O corpo contém um envelope e uma lista de eventos. **Há dois níveis diferentes
+chamados `attributes`:**
+
+| Caminho | Formato | Significado |
+|---|---|---|
+| `id` | String | Identificador do evento de origem; não é o ID do cadastro da URL. |
+| `created_at` | Data/hora RFC 3339 | Data de criação do evento de origem; não é a hora de cada tentativa HTTP. |
+| `attributes` | Lista | Eventos incluídos na notificação. Percorra a lista, mesmo quando houver apenas um. |
+| `attributes[].id` | String | Identificador do evento daquela entrada. |
+| `attributes[].type` | Enum textual | Tipo geral, como `EVENT_TYPE_GENERAL` ou `EVENT_TYPE_ORDER`. |
+| `attributes[].category` | Enum textual | Família do evento, como `EVENT_CATEGORY_DMS`. |
+| `attributes[].sub` | Enum textual | Subcategoria, quando preenchida. |
+| `attributes[].has_media` | Booleano | Indicação de mídia associada, quando preenchida. Não garante análise de IA concluída. |
+| `attributes[].status` | Enum textual | Estado do evento; não é o status HTTP desta tentativa de entrega. |
+| `attributes[].attributes` | Objeto | Dados específicos do evento: `device`, `order` e/ou `data`. |
+| `attributes[].metadata` | Objeto | Metadados do evento, com valores string. |
+
+Exemplo reduzido de um evento de ignição:
 
 ```json
 {
-    "id":"ULID do Webhook",
-    "created_at":"2024-03-21T10:00:00Z", // Data da criação do webhook
-    "attributes":[{}, {}, {}]
+  "id": "01J00000000000000000000001",
+  "created_at": "2026-01-01T10:00:00Z",
+  "attributes": [
+    {
+      "id": "01J00000000000000000000001",
+      "created_at": "2026-01-01T10:00:00Z",
+      "type": "EVENT_TYPE_GENERAL",
+      "category": "EVENT_CATEGORY_TELEMETRY",
+      "sub": "EVENT_SUB_TELEMETRY_IGNITION",
+      "attributes": {
+        "device": {
+          "id": "01J00000000000000000000002",
+          "uid": "123456789012345"
+        },
+        "data": {
+          "group_name": "TRIP_EVENT",
+          "trip_event": {
+            "trip_id": "01J00000000000000000000008",
+            "event_group_name": "TELEMETRY",
+            "telemetry": {
+              "id": "01J00000000000000000000001",
+              "event_name": "IGNITION_EVENT",
+              "ignition": {
+                "name": "IGNITION_EVENT",
+                "status": "IGNITION_STATUS_ON"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
 ```
 
-### 4. Respostas e Confirmações
+### Como localizar os dados do evento
 
-O sistema espera uma resposta HTTP do cliente:
+Dentro de `attributes[].attributes`:
 
-- **200 OK**: Notificação recebida e processada com sucesso
-- **Outros códigos**: Indica que houve um problema no processamento
+- `device`: identificação do dispositivo, incluindo `id`, `uid` e, quando
+  preenchido, `company_group_id`.
+- `order`: resultado de uma ordem, incluindo identificador, correlação e estado.
+- `data.telemetry`: contexto de telemetria, hardware, conexão e métricas.
+- `data.trip_event`: evento associado a uma viagem, com `trip_id`.
+- `data.standalone_event`: evento sem contexto de viagem.
+- `data.internal_event`: contexto de eventos de mídia.
 
-O sistema registra todas as tentativas de entrega e suas respostas para auditoria e troubleshooting.
+Os três contextos de `data` são **alternativas**, não três objetos que devem
+existir simultaneamente. Dentro de cada família também existem variantes:
+por exemplo, DMS pode conter `on_phone` ou `drowsiness`; Vision pode conter
+`face_detected` ou `camera_obstructed`.
 
-## Boas Práticas para Implementação
+### Catálogo de payloads
 
-### Lado do Cliente
+| Família | Conteúdo e variantes |
+|---|---|
+| [Telemetria](/docs/openapi/webhook-events/webhook-telemetry) | Ignição, bateria e posição periódica; em viagem ou fora dela. |
+| [Alertas](/docs/openapi/webhook-events/webhook-alert) | Colisão, impacto, pânico e montagem/desmontagem de cartão SD. |
+| [Conexão](/docs/openapi/webhook-events/webhook-connection) | Rede, plano/consumo de dados, SIM e Wi-Fi. |
+| [Saúde do dispositivo](/docs/openapi/webhook-events/webhook-health) | Verificação de saúde. |
+| [Sistema e upload](/docs/openapi/webhook-events/webhook-system) | Upload, ping, reinicialização, relatório e estado do dispositivo. |
+| [ADAS](/docs/openapi/webhook-events/webhook-adas) | Colisão frontal, pedestres, ciclistas, sinalização, faixa e placas. |
+| [DMS](/docs/openapi/webhook-events/webhook-dms) | Sonolência, olhos fechados, distração, bocejo, alimentação, bebida, celular e cigarro. |
+| [Comportamento do motorista](/docs/openapi/webhook-events/webhook-driver-behavior) | Velocidade, ultrapassagem, aceleração, frenagem e curvas bruscas. |
+| [Veículo](/docs/openapi/webhook-events/webhook-vehicle) | Bloqueio e motivo associado. |
+| [Visão e reconhecimento facial](/docs/openapi/webhook-events/webhook-vision) | Estados de face, ocupantes, identidade, times e objetos. |
+| [Identificação do motorista](/docs/openapi/webhook-events/webhook-driver-identification) | Credencial, tecnologia, resultado da identificação e timeout. |
+| [Cercas eletrônicas](/docs/openapi/webhook-events/webhook-geofence) | Entrada/saída e identificador da área monitorada. |
+| [Mídias de eventos](/docs/openapi/webhook-events/webhook-media) | Imagens, vídeos e arquivos associados ao evento. |
+| [Resultado de ordens](/docs/openapi/webhook-events/webhook-orders) | Estado da ordem e correlação com a solicitação. |
 
-1. **Idempotência**: Implemente seu endpoint para ser idempotente, pois a mesma notificação pode ser enviada mais de uma vez
-2. **Timeout**: Configure um timeout adequado para processar a notificação
-3. **Validação**: Sempre valide a assinatura antes de processar a notificação
-4. **Resposta Rápida**: Responda o mais rápido possível, mesmo que o processamento completo demore mais tempo
-5. **Logging**: Mantenha logs de todas as notificações recebidas
+O catálogo descreve o contrato de dados. A emissão de cada variante depende
+do dispositivo e dos recursos habilitados, não apenas do cadastro do webhook.
 
-### Exemplo de Implementação (Python)
+### Vision, identidade e insights
+
+Em um resultado facial, procure
+`attributes[].attributes.data.trip_event.vision.face_detected.state`.
+As alternativas incluem `pending`, `success`, `failure`, `timeout` e `no_action`.
+**`success` não garante que uma identidade foi reconhecida:** examine
+`success.occupants[].identity`, incluindo `known_id`, `source` e `team_ids`.
+
+Um evento pode conter **zero a N insights**, em `trip_event.insights` ou
+`standalone_event.insights`. Eles expressam compreensões sobre o contexto do
+evento e, em mídias, as interpretações dos modelos de IA. Os metadados são
+strings. Bounding boxes podem existir nos dados de certas variantes, mas os
+insights atuais de contagem de pessoas e detecção de objetos **não entregam
+essas caixas**. Consulte [Visões](./visoes.md) para interpretar cada análise.
+
+### Regras de compatibilidade
+
+- Os nomes JSON dos campos usam **snake_case**: `created_at`, `trip_event`,
+  `known_id` e `team_ids`.
+- Enums usam nomes simbólicos, não os números da enumeração.
+- Inteiros de 64 bits são representados como **strings decimais**.
+- Campos não preenchidos e valores padrão podem ser omitidos; ausência não é
+  confirmação de uma análise negativa nem de um processamento concluído.
+- Tolere novos campos e valores de enum. Não dependa da ordem das chaves JSON.
+
+## 3. Validar a requisição
+
+| Header | Conteúdo |
+|---|---|
+| `Content-Type` | `application/json` |
+| `X-V3-Signature` | `sha256=` seguido do HMAC-SHA256 hexadecimal do corpo. |
+| `X-V3-Idempotency-Key` | Chave estável para o mesmo evento de origem e URL de destino. |
+
+Calcule o HMAC com o segredo configurado e **os bytes originais do corpo**,
+antes de interpretar o JSON. Reformatar, reordenar ou serializar novamente o
+JSON altera a assinatura.
 
 ```python
-from flask import Flask, request, jsonify
-import hmac
 import hashlib
+import hmac
 
-app = Flask(__name__)
-
-@app.route('/webhook', methods=['POST'])
-def webhook():
-    # Obtém a assinatura do header
-    signature = request.headers.get('X-V3-Signature')
-    if not signature:
-        return jsonify({'error': 'No signature provided'}), 401
-    
-    # Obtém o payload
-    payload = request.get_data()
-    
-    # Valida a assinatura
-    if not verify_signature(payload, signature, 'seu-secret-key'):
-        return jsonify({'error': 'Invalid signature'}), 401
-    
-    # Processa a notificação
-    try:
-        # Seu código de processamento aqui
-        return jsonify({'status': 'success'}), 200
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
-
-if __name__ == '__main__':
-    app.run(port=8080)
+def verify_signature(raw_body: bytes, signature: str, secret: str) -> bool:
+    if not signature or not signature.startswith("sha256="):
+        return False
+    received = signature.removeprefix("sha256=")
+    expected = hmac.new(
+        secret.encode("utf-8"), raw_body, hashlib.sha256
+    ).hexdigest()
+    return hmac.compare_digest(received, expected)
 ```
 
-## Troubleshooting
+Não registre o segredo em logs nem o inclua no código-fonte. A assinatura
+autentica o corpo; não substitui HTTPS nem o controle de duplicidade.
 
-### Problemas Comuns
+## 4. Confirmar e processar com segurança
 
-1. **Notificações não recebidas**
-   -  Verifique se o endpoint está acessível
-   -  Confirme se o secret key está correto
-   -  Verifique os logs do sistema
+1. Valide a assinatura antes de processar o evento.
+2. Verifique a chave de idempotência e persista ou enfileire o recebimento de
+   forma durável, coordenando essa gravação com o controle de duplicidade.
+3. Responda **HTTP `200 OK`** após aceitar o recebimento. Uma duplicata já
+   aceita também deve receber `200`, sem repetir efeitos de negócio.
+4. Execute o processamento mais demorado de forma assíncrona.
 
-2. **Erros de Autenticação**
-   -  Confirme se o secret key está correto
-   -  Verifique se a assinatura está sendo calculada corretamente
-   -  Certifique-se de que o header `X-V3-Signature` está sendo enviado
+**Somente `200` confirma sucesso atualmente.** Não utilize `201`, `202` ou
+`204` como confirmação. Falhas e timeouts podem resultar em reentrega; não
+presuma entrega exatamente uma vez, ordem global ou intervalo fixo de
+tentativas. Os limites de tentativa dependem do ambiente.
 
-3. **Timeouts**
-   -  Aumente o timeout na configuração se necessário
-   -  Otimize o processamento do webhook para ser mais rápido
-   -  Considere processar a notificação de forma assíncrona
+Use o ID do evento para correlação e a chave do header para reconhecer
+repetições de entrega. A chave não representa o estado de uma análise de IA.
+Não pressuponha uma entrega separada para cada etapa da análise.
+
+## Diagnóstico
+
+| Sintoma | O que verificar |
+|---|---|
+| Nenhuma notificação | URL cadastrada, HTTPS, DNS e acesso de rede ao endpoint. |
+| Assinatura inválida | Segredo do ambiente e uso do corpo original, sem transformação. |
+| Entregas repetidas | Resposta diferente de `200`, timeout ou controle de idempotência não persistido. |
+| Insight ou identidade ausente | Variante recebida, estado da análise e setup descrito em Visões/Management. |

@@ -167,6 +167,51 @@
     "message": "Notifications",
     "description": "The label for category Notifications in sidebar apiSidebar"
   },
+  "sidebar.apiSidebar.category.Configuração REST": {
+    "message": "REST configuration"
+  },
+  "sidebar.apiSidebar.category.Payloads de webhooks": {
+    "message": "Webhook payloads"
+  },
+  "sidebar.apiSidebar.category.Eventos recebidos": {
+    "message": "Received events"
+  },
+  "sidebar.apiSidebar.doc.Telemetria": {
+    "message": "Telemetry"
+  },
+  "sidebar.apiSidebar.doc.Alertas": {
+    "message": "Alerts"
+  },
+  "sidebar.apiSidebar.doc.Conexão": {
+    "message": "Connection"
+  },
+  "sidebar.apiSidebar.doc.Saúde do dispositivo": {
+    "message": "Device health"
+  },
+  "sidebar.apiSidebar.doc.Sistema e upload": {
+    "message": "System and upload"
+  },
+  "sidebar.apiSidebar.doc.Comportamento do motorista": {
+    "message": "Driver behavior"
+  },
+  "sidebar.apiSidebar.doc.Veículo": {
+    "message": "Vehicle"
+  },
+  "sidebar.apiSidebar.doc.Visão e reconhecimento facial": {
+    "message": "Vision and face recognition"
+  },
+  "sidebar.apiSidebar.doc.Identificação do motorista": {
+    "message": "Driver identification"
+  },
+  "sidebar.apiSidebar.doc.Cercas eletrônicas": {
+    "message": "Geofences"
+  },
+  "sidebar.apiSidebar.doc.Mídias de eventos": {
+    "message": "Event media"
+  },
+  "sidebar.apiSidebar.doc.Resultado de ordens": {
+    "message": "Order results"
+  },
   "sidebar.apiSidebar.category.Notifications.link.generated-index.title": {
     "message": "Notifications Webhook",
     "description": "The generated-index page title for category Notifications in sidebar apiSidebar"

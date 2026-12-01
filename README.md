@@ -139,11 +139,38 @@ npm run clear && npm run build
 
 `npm run docs:refresh-order` pode ser usado isoladamente quando apenas Orders mudar.
 
+### Payloads de webhooks
+
+Os eventos enviados às integrações possuem uma referência separada da API REST
+de cadastro de URLs, em **Notifications → Payloads de webhooks**. O plugin
+renderiza o campo `webhooks` do OpenAPI 3.1 como mensagens recebidas, sem botão
+de execução REST.
+
+Para atualizar somente essa referência em PT/EN:
+
+```bash
+npm run docs:generate-webhooks
+```
+
+Edite `scripts/generate-webhook-contracts.mjs`, não os YAML/MDX gerados.
+O script mantém schemas compartilhados e exemplos sintéticos por família.
+Ao alterar o contrato, confira os tipos em
+`protocol-cloud/proto/domain/v1/events/event.proto` e
+`protocol-cloud/proto/domain/v1/notifications/webhook.proto`, seus tipos
+referenciados e a serialização nos produtores. Confira também os headers e a
+confirmação HTTP em `notification-receiver-worker`.
+O `docs-all` já inclui essa geração, sem dependência desses repositórios na
+máquina de build.
+
+Valide com `npm run build`. A action de publicação atual utiliza o `build/`
+versionado: para publicar, gere e versione o build além das fontes e dos MDX.
+
 | Script | O que faz |
 |---|---|
 | `npm run clean` | Remove MDX/sidebars OpenAPI gerados (PT + EN) |
 | `npm run docs:import-order-swagger` | Copia o Swagger já gerado no repositório da API para a fonte versionada do portal |
 | `npm run docs:refresh-order` | Atualiza specs localizados PT/EN e gera páginas de operações e contratos de Orders |
+| `npm run docs:generate-webhooks` | Gera contratos OpenAPI 3.1 e páginas de payloads de webhooks PT/EN |
 | `npm run docs-all` | Atualiza Orders, gera as outras APIs, localiza labels PT e valida EN |
 | `npm run clear` | Limpa cache interno do Docusaurus |
 | `npm run build` | Build final com os dois locales |

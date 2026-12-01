@@ -357,6 +357,16 @@ const config: Config = {
     [
       "docusaurus-plugin-openapi-docs",
       {
+        id: "webhook-events-open-api",
+        docsPluginId: "classic",
+        config: {
+          ...openapiLocaleConfigs("webhook-events", "webhook-events.yaml"),
+        } satisfies Plugin.PluginOptions,
+      },
+    ],
+    [
+      "docusaurus-plugin-openapi-docs",
+      {
         id: "vision-open-api",
         docsPluginId: "classic",
         config: {

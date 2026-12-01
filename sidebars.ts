@@ -159,7 +159,18 @@ const sidebars: SidebarsConfig = {
           "Referência para configurar notificações e recebê-las em tempo real na sua aplicação.",
         slug: "/category/notification-webhook",
       },
-      items: require("./docs/openapi/notification/sidebar"),
+      items: [
+        {
+          type: "category",
+          label: "Configuração REST",
+          items: require("./docs/openapi/notification/sidebar"),
+        },
+        {
+          type: "category",
+          label: "Payloads de webhooks",
+          items: require("./docs/openapi/webhook-events/sidebar"),
+        },
+      ],
     },
     {
       type: "category",

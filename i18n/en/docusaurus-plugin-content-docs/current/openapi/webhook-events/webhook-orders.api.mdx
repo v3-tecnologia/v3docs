@@ -1,0 +1,71 @@
+---
+id: webhook-orders
+title: "Order results"
+description: "The platform sends this payload by **POST to the customer's registered URL**. This is not a V3 REST operation. The schema describes variants in the **Order results** family; the synthetic example illustrates one variant. Emission depends on the device and enabled features. Optional fields and default values may be omitted; JSON names use snake_case and enums use symbolic names. See the [Notifications guide](/docs/docs/integracao-e-operacao/api/notificacoes) for signature verification and acknowledgment."
+sidebar_label: "Order results"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "event api-method"
+info_path: i18n/en/docusaurus-plugin-content-docs/current/openapi/webhook-events/webhooks
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Order results"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"event"}
+  path={"webhook"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The platform sends this payload by **POST to the customer's registered URL**. This is not a V3 REST operation. The schema describes variants in the **Order results** family; the synthetic example illustrates one variant. Emission depends on the device and enabled features. Optional fields and default values may be omitted; JSON names use snake_case and enums use symbolic names. See the [Notifications guide](/docs/docs/integracao-e-operacao/api/notificacoes) for signature verification and acknowledgment.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"X-V3-Signature","in":"header","required":true,"description":"HMAC-SHA256 of the original body bytes: sha256=<hexadecimal>.","schema":{"type":"string"}},{"name":"X-V3-Idempotency-Key","in":"header","required":true,"description":"Stable key for the same source event and destination URL.","schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","description":"Envelope sent by POST to the customer's URL. attributes is an array of events.","properties":{"id":{"type":"string","description":"Source event identifier; not the webhook configuration ID."},"created_at":{"type":"string","format":"date-time"},"attributes":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"created_at":{"type":"string","format":"date-time"},"type":{"type":"string","enum":["EVENT_TYPE_ORDER"]},"category":{"type":"string","enum":["EVENT_CATEGORY_ORDER"]},"sub":{"type":"string","enum":["EVENT_SUB_UNSPECIFIED","EVENT_SUB_ALERT_INFO","EVENT_SUB_ALERT_CRITICAL","EVENT_SUB_ALERT_WARNING","EVENT_SUB_CONNECTION_STATUS_CHANGED","EVENT_SUB_DMS_ADVANCED","EVENT_SUB_DMS_BASIC","EVENT_SUB_DRIVER_BEHAVIOR_ADVANCED","EVENT_SUB_DRIVER_BEHAVIOR_BASIC","EVENT_SUB_HEALTH","EVENT_SUB_ORDER_STATUS","EVENT_SUB_SYSTEM_UPLOAD","EVENT_SUB_TELEMETRY_BATTERY","EVENT_SUB_TELEMETRY_IGNITION","EVENT_SUB_TELEMETRY_LOCATION","EVENT_SUB_VEHICLE_BLOCK","EVENT_SUB_VISION_ADVANCED","EVENT_SUB_VISION_BASIC","EVENT_SUB_DRIVER_IDENTIFICATION","EVENT_SUB_DRIVER_UNIDENTIFIED","EVENT_SUB_GEOFENCE"],"title":"EventSub"},"has_media":{"type":"boolean"},"status":{"type":"string","enum":["STATUS_UNSPECIFIED","STATUS_RECEIVED","STATUS_DELIVERED","STATUS_FAILED"]},"attributes":{"type":"object","description":"Object containing this event's attributes. Not the envelope's attributes array.","properties":{"device":{"type":"object","properties":{"id":{"type":"string"},"uid":{"type":"string"},"correlation_id":{"type":"string"},"account_id":{"type":"string"},"company_group_id":{"type":"string"},"orders":{"type":"array","items":{"type":"object","description":"Variants in this object are mutually exclusive: at most one is sent. Unset fields may be omitted.","properties":{"id":{"type":"string"},"type":{"type":"string"},"group":{"type":"string","enum":["ORDER_GROUP_UNSPECIFIED","ORDER_GROUP_COMMAND","ORDER_GROUP_CONFIG"],"title":"OrderGroup"},"operation":{"type":"string","enum":["ORDER_OPERATION_TYPE_UNSPECIFIED","ORDER_OPERATION_TYPE_CREATE","ORDER_OPERATION_TYPE_DELETE","ORDER_OPERATION_TYPE_UPDATE"]},"metadata":{"type":"object","properties":{"status":{"type":"string","enum":["ORDER_STATUS_UNSPECIFIED","ORDER_STATUS_PENDING","ORDER_STATUS_SENT","ORDER_STATUS_FAILED","ORDER_STATUS_ACK","ORDER_STATUS_NACK","ORDER_STATUS_DELETED"],"title":"OrderStatus"},"correlation_id":{"type":"string"},"device_id":{"type":"string"},"device_correlation_id":{"type":"string"},"uid":{"type":"string"},"additional_metadata":{"type":"object","additionalProperties":true}}},"parameters":{"type":"array","items":{"type":"object","additionalProperties":true}},"command":{"type":"object","properties":{"name":{"type":"string"},"parameters":{"type":"array","items":{"type":"object","properties":{"module":{"type":"string"},"key":{"type":"string"},"value":{"type":"string"},"type":{"type":"string"},"additional_params":{"type":"object","additionalProperties":{"type":"string"}}},"title":"Parameter"}}}},"config":{"type":"object","properties":{"parameters":{"type":"array","items":{"type":"object","properties":{"module":{"type":"string"},"key":{"type":"string"},"value":{"type":"string"},"type":{"type":"string"},"additional_params":{"type":"object","additionalProperties":{"type":"string"}}},"title":"Parameter"}}}},"ack":{"type":"object","properties":{"parameters":{"type":"array","items":{"type":"object","properties":{"module":{"type":"string"},"key":{"type":"string"},"value":{"type":"string"},"type":{"type":"string"},"additional_params":{"type":"object","additionalProperties":{"type":"string"}}},"title":"Parameter"}}}}},"allOf":[{"not":{"required":["command","config"]}},{"not":{"required":["command","ack"]}},{"not":{"required":["config","ack"]}}],"title":"DeviceOrder"}}},"title":"Device"},"order":{"type":"object","properties":{"id":{"type":"string"},"correlation_id":{"type":"string"},"group":{"type":"string","enum":["ORDER_GROUP_UNSPECIFIED","ORDER_GROUP_COMMAND","ORDER_GROUP_CONFIG"],"title":"OrderGroup"},"status":{"type":"string","enum":["ORDER_STATUS_UNSPECIFIED","ORDER_STATUS_PENDING","ORDER_STATUS_SENT","ORDER_STATUS_FAILED","ORDER_STATUS_ACK","ORDER_STATUS_NACK","ORDER_STATUS_DELETED"],"title":"OrderStatus"},"type":{"type":"string"},"created_at":{"type":"string","format":"date-time"},"updated_at":{"type":"string","format":"date-time"},"deleted_at":{"type":"string","format":"date-time"}},"title":"OrderResult"}}},"metadata":{"type":"object","additionalProperties":{"type":"string"}}}}}},"example":{"id":"01J00000000000000000000001","created_at":"2026-01-01T10:00:00Z","attributes":[{"id":"01J00000000000000000000001","created_at":"2026-01-01T10:00:00Z","type":"EVENT_TYPE_ORDER","category":"EVENT_CATEGORY_ORDER","sub":"EVENT_SUB_ORDER_STATUS","attributes":{"device":{"id":"01J00000000000000000000002","uid":"123456789012345"},"order":{"id":"01J00000000000000000000007","correlation_id":"integration-order-001","group":"ORDER_GROUP_COMMAND","status":"ORDER_STATUS_ACK","type":"REBOOT","updated_at":"2026-01-01T10:00:00Z"}}}]}},"example":{"id":"01J00000000000000000000001","created_at":"2026-01-01T10:00:00Z","attributes":[{"id":"01J00000000000000000000001","created_at":"2026-01-01T10:00:00Z","type":"EVENT_TYPE_ORDER","category":"EVENT_CATEGORY_ORDER","sub":"EVENT_SUB_ORDER_STATUS","attributes":{"device":{"id":"01J00000000000000000000002","uid":"123456789012345"},"order":{"id":"01J00000000000000000000007","correlation_id":"integration-order-001","group":"ORDER_GROUP_COMMAND","status":"ORDER_STATUS_ACK","type":"REBOOT","updated_at":"2026-01-01T10:00:00Z"}}}]}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Receipt acknowledged by the customer."},"default":{"description":"Delivery not acknowledged. Other codes, including 201 and 204, are not treated as success."}}}
+>
+  
+</StatusCodes>
+
+
+      
