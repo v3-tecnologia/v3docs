@@ -119,7 +119,6 @@ Inside `attributes[].attributes`:
 - `data.telemetry`: telemetry context, hardware, connection and metrics.
 - `data.trip_event`: trip-associated event, with a `trip_id`.
 - `data.standalone_event`: event without trip context.
-- `data.internal_event`: media event context.
 
 The three `data` contexts are **alternatives**, not three objects that must
 exist together. Each family also has variants: for example, DMS may contain

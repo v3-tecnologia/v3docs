@@ -63,6 +63,10 @@
     "message": "Prepare the environment and deploy using V3 operational guides.",
     "description": "The generated-index page description for category Implantação e Configuração in sidebar docsSidebar"
   },
+  "sidebar.docsSidebar.category.Periféricos": {
+    "message": "Peripherals",
+    "description": "The label for category Periféricos in sidebar docsSidebar"
+  },
   "sidebar.docsSidebar.category.Integração e Operação": {
     "message": "Integration and Operations",
     "description": "The label for category Integração e Operação in sidebar docsSidebar"

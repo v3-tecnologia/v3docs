@@ -119,7 +119,6 @@ Dentro de `attributes[].attributes`:
 - `data.telemetry`: contexto de telemetria, hardware, conexão e métricas.
 - `data.trip_event`: evento associado a uma viagem, com `trip_id`.
 - `data.standalone_event`: evento sem contexto de viagem.
-- `data.internal_event`: contexto de eventos de mídia.
 
 Os três contextos de `data` são **alternativas**, não três objetos que devem
 existir simultaneamente. Dentro de cada família também existem variantes:
