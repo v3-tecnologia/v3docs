@@ -1,6 +1,7 @@
 ---
 slug: conectividade-iot-parte-1
 title: "Conectividade IoT sem mistério (Parte 1): fundamentos para decisões de conectividade"
+image: ./conectividade-iot-parte-1-header.png
 authors: [adriano]
 tags: [v3-tecnologia, engenharia]
 ---

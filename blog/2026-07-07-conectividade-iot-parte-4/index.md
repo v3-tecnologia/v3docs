@@ -1,6 +1,7 @@
 ---
 slug: conectividade-iot-parte-4
 title: "Conectividade IoT sem mistério (Parte 4): redes para dispositivos móveis em veículos"
+image: ./videotelemetria-veicular-part4.png
 authors: [adriano]
 tags: [v3-tecnologia, engenharia]
 ---

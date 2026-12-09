@@ -1,4 +1,12 @@
 {
+  "blog.grid.intro": {
+    "message": "Knowledge, technology, and news from V3.",
+    "description": "Introduction to the blog article grid"
+  },
+  "blog.grid.readMore": {
+    "message": "Read article",
+    "description": "Link to read a blog article"
+  },
   "theme.ErrorPageContent.title": {
     "message": "This page crashed.",
     "description": "The title of the fallback page when the page crashed"

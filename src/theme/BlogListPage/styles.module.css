@@ -1,0 +1,121 @@
+.heading {
+  margin-bottom: 2rem;
+}
+
+.heading h1 {
+  margin-bottom: 0.5rem;
+}
+
+.heading p {
+  color: var(--ifm-color-emphasis-700);
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  min-width: 0;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 14px;
+  background: var(--ifm-background-surface-color);
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(41, 38, 41, 0.06);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  box-shadow: 0 10px 28px rgba(41, 38, 41, 0.14);
+  transform: translateY(-3px);
+}
+
+.cardLink,
+.cardLink:hover {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardLink:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: -3px;
+}
+
+.image,
+.placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.placeholder {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  color: #fff;
+  background: linear-gradient(135deg, #292629 0%, #505960 100%);
+  font-weight: 700;
+}
+
+.placeholder span:first-child {
+  color: #f57f2f;
+  font-size: 2rem;
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.date {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.875rem;
+}
+
+.title {
+  margin: 0.6rem 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--ifm-color-emphasis-700);
+  margin: 0 0 1rem;
+}
+
+.readMore {
+  margin-top: auto;
+  color: var(--ifm-color-primary);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
