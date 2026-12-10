@@ -1,6 +1,7 @@
 ---
 slug: conectividade-iot-parte-3
 title: "Conectividade IoT sem mistério (Parte 3): Mesh, LoRa, LoRaWAN e Zigbee"
+image: /img/blog/redes-mesh.svg
 authors: [adriano]
 tags: [v3-tecnologia, engenharia]
 ---

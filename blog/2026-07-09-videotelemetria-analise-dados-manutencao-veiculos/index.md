@@ -1,5 +1,6 @@
 ---
 title: "Videotelemetria e Análise de Dados: Aprimorando a Manutenção de Veículos Comerciais"
+image: /img/blog/manutencao.svg
 description: "Série Part 2: Como a videotelemetria e análise de dados transformam a manutenção corretiva em preventiva e preditiva, reduzindo custos e aumentando a vida útil da frota."
 slug: videotelemetria-analise-dados-manutencao
 authors: [ana]

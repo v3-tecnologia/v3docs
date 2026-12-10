@@ -1,5 +1,6 @@
 ---
 title: "A Evolução da Videotelemetria para a Inteligência de Dados"
+image: /img/blog/inteligencia-dados.svg
 description: "Entenda como a V3 transformou câmeras veiculares dispersas em um ecossistema integrado de Visão Computacional e IA, convertendo dados brutos em inteligência preditiva e acionável."
 slug: videotelemetria-inteligencia-dados-evolucao
 authors: [ana]

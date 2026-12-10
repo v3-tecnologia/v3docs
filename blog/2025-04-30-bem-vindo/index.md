@@ -1,6 +1,7 @@
 ---
 slug: bem-vindo
 title: Bem vindo ao Portal do Desenvolvedor V3
+image: /img/blog/portal.svg
 authors: [diogo]
 tags: [v3-tecnologia]
 ---

@@ -1,6 +1,7 @@
 ---
 slug: changelog-1.18.0
 title: Atualizações da Versão 1.18.0
+image: /img/blog/atualizacoes.svg
 authors: [diogo]
 tags: [changelog]
 ---

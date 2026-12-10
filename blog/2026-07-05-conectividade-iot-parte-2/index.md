@@ -1,6 +1,7 @@
 ---
 slug: conectividade-iot-parte-2
 title: "Conectividade IoT sem mistério (Parte 2): rede celular, SIM M2M e APN"
+image: /img/blog/rede-celular.svg
 authors: [adriano]
 tags: [v3-tecnologia, engenharia]
 ---

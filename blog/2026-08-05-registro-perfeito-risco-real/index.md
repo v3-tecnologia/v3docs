@@ -1,5 +1,6 @@
 ---
 title: "A obsessão pelo registro perfeito pode estar nos fazendo perder o risco real"
+image: /img/blog/risco.svg
 description: "Quando a classificação do evento vira prioridade, a gestão de risco perde contexto. Um olhar prático sobre DMS, falsos positivos e segurança contínua."
 slug: registro-perfeito-risco-real
 authors: [adriano, ana]

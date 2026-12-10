@@ -1,6 +1,7 @@
 ---
 slug: arquitetura-v3
 title: Por dentro da arquitetura da V3
+image: /img/blog/arquitetura.svg
 authors: [adriano]
 tags: [v3-tecnologia, engenharia]
 ---
