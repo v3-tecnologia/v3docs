@@ -304,6 +304,7 @@ const config: Config = {
 
   plugins: [
     "./src/plugins/tailwind-config.js",
+    "./src/plugins/blog-tags-filter.js",
     [
       "docusaurus-plugin-openapi-docs",
       {

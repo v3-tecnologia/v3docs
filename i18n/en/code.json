@@ -1,4 +1,12 @@
 {
+  "blog.filter.label": {
+    "message": "Filter by topic",
+    "description": "Label for the blog topic filter"
+  },
+  "blog.filter.all": {
+    "message": "All topics",
+    "description": "Option to show all blog posts"
+  },
   "blog.grid.intro": {
     "message": "Knowledge, technology, and news from V3.",
     "description": "Introduction to the blog article grid"
