@@ -33,15 +33,13 @@ Toda a plataforma roda em uma infraestrutura orquestrada com **Kubernetes**, que
 
 A combinação de tenants isolados com Kubernetes resulta em uma operação previsível, onde cada cliente pode escalar sem afetar o desempenho do outro.
 
-## Go para o núcleo da performance
+## Go e Elixir para uma plataforma escalável
 
-Grande parte dos nossos microserviços — especialmente aqueles responsáveis por ingestão de eventos e gestão de dispositivos — é escrita em **Go**. A escolha se deu por:
+Nossa arquitetura evoluiu para combinar tecnologias de acordo com as necessidades de cada serviço. Usamos **Go** em APIs e serviços da plataforma, aproveitando seu desempenho em comunicação de rede, processamento concorrente e execução em containers.
 
-- Baixa latência e ótimo gerenciamento de concorrência.
-- Tempo de execução enxuto, ideal para containers.
-- Compilação estática, que facilita distribuições confiáveis em múltiplos clusters.
+Também utilizamos **Elixir** em componentes como o gateway de ingestão de dados dos dispositivos, o processamento de mídias, a transmissão de vídeo e os fluxos de análise com inteligência artificial. Sua capacidade de lidar com muitas tarefas simultâneas e isolar falhas ajuda a manter esses processos escaláveis e resilientes.
 
-Go é a espinha dorsal das partes que precisam de eficiência máxima em I/O e rede.
+Essa combinação nos permite escolher a ferramenta adequada para cada etapa, desde a chegada dos dados até seu processamento e disponibilização aos clientes.
 
 ## Conformidade com LGPD desde a fundação
 
@@ -66,7 +64,7 @@ Essa combinação entre observabilidade padronizada e automação robusta nos pe
 
 ## Conclusão
 
-A API V3 não é apenas uma interface. É o ponto de entrada para uma plataforma pensada com cuidado, desde a escolha da linguagem até o provisionamento automatizado e compliance legal.
+A API V3 não é apenas uma interface. É o ponto de entrada para uma plataforma pensada com cuidado, desde a escolha das tecnologias até o provisionamento automatizado e compliance legal.
 
 Nosso objetivo não é apenas facilitar a integração de visão computacional e telemetria, mas fornecer um ecossistema de dados confiável, elástico e seguro para qualquer escala de operação.
 
