@@ -16,7 +16,7 @@ Para consultar operações, parâmetros e respostas disponíveis, acesse a [docu
 
 A disponibilidade das ordens depende do modelo e da configuração do dispositivo. Antes de enviar uma ordem, consulte a página do equipamento e a tabela abaixo. A aceitação pela API não garante a execução: acompanhe o resultado da ordem no dispositivo.
 
-| Ordem | [J16](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/j16.md) | [JC400P-R2](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/jc400p-r2.md) | [JC400+CD02-R2](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/jc400-cd02-r2.md) |
+| Ordem | [Rastreador V3](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/rastreador-v3.md) | [SMARTCAM-01](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/smartcam-01.md) | [SMARTCAM-02](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/smartcam-02.md) |
 |---|---|---|---|
 | `ADD_WIFI` | — | Sim | Sim |
 | `DELETE_WIFI` | — | Sim | Sim |

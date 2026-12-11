@@ -16,7 +16,7 @@ To consult available operations, parameters, and responses, access the [Orders d
 
 Order availability depends on the device model and configuration. Before sending an order, consult the device page and the table below. API acceptance does not guarantee execution: track the order result on the device.
 
-| Order | [J16](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/j16.md) | [JC400P-R2](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/jc400p-r2.md) | [JC400+CD02-R2](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/jc400-cd02-r2.md) |
+| Order | [V3 Tracker](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/rastreador-v3.md) | [SMARTCAM-01](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/smartcam-01.md) | [SMARTCAM-02](../../visao-geral-da-plataforma/solucao-v3/03.01-v3hw/smartcam-02.md) |
 |---|---|---|---|
 | `ADD_WIFI` | — | Yes | Yes |
 | `DELETE_WIFI` | — | Yes | Yes |

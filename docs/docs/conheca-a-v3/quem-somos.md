@@ -21,16 +21,17 @@ O nome **V3** representa os três pilares fundamentais de nossa tecnologia:
 
 ###  Nossa Solução
 
-Oferecemos um ecossistema **completo** que abrange:
-- **Hardware**: Dispositivos robustos e otimizados
-- **Firmware**: Software embarcado de alta performance
-- **Armazenamento**: Infraestrutura segura e escalável
-- **Visualização**: Interface web intuitiva
-- **Integração**: APIs robustas e bem documentadas
+Oferecemos um ecossistema **completo**, com a **API V3 como núcleo da solução**. Ela centraliza o acesso aos recursos de videotelemetria e conecta as aplicações dos parceiros aos demais componentes do ecossistema:
+
+- **API**: Interface robusta e bem documentada para integrar os recursos da solução
+- **Hardware**: Dispositivos compatíveis com o software embarcado V3 ou dispositivos selecionados do mercado integrados à API
+- **Firmware**: Software embarcado V3 que amplia as capacidades dos dispositivos compatíveis. Também integramos à API dispositivos selecionados que não utilizam nosso firmware
+- **Nuvem**: Infraestrutura segura e escalável que sustenta os serviços disponibilizados pela API
+- **Visualização**: Interfaces web intuitivas que apresentam os recursos e as informações disponibilizados pela API
 
 ###  Nosso Modelo de Negócio
 
-Atuamos no modelo B2B, fornecendo tecnologia para que nossos parceiros possam:
+Atuamos no modelo B2B, fornecendo tecnologia por meio da API V3 e dos componentes que a complementam para que nossos parceiros possam:
 - Oferecer soluções completas de telemetria
 - Implementar videotelemetria avançada
 - Atender às necessidades específicas de frotistas

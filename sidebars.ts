@@ -20,8 +20,6 @@ const sidebars: SidebarsConfig = {
       items: [
         "docs/conheca-a-v3/quem-somos",
         "docs/conheca-a-v3/como-usamos-a-tecnologia",
-        "docs/conheca-a-v3/publico-alvo",
-        "docs/conheca-a-v3/missao-visao-valores",
       ],
     },
     {
