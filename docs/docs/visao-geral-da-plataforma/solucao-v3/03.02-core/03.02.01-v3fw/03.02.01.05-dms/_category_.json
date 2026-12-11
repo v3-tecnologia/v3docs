@@ -2,6 +2,7 @@
     "label": "DMS",
     "position": 5,
     "link": {
-        "type": "generated-index"
+        "type": "doc",
+        "id": "03.02.01.05.01-dms"
     }
 }
