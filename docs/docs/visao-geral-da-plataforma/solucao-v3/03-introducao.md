@@ -19,7 +19,7 @@ Os componentes que complementam a API são:
 - **V3HW**: Responsável pela aquisição dos equipamentos necessários para a captura de dados. Estes equipamentos podem ser adquiridos diretamente via V3, via contato direto com os fabricantes ou através de parcerias estratégicas.
 
 - **V3CORE**: Componentes que conectam dispositivos e processam as informações disponibilizadas pela API:
-  - **V3FW**: Software embarcado V3 que amplia as capacidades dos dispositivos compatíveis. Dispositivos selecionados também podem ser integrados sem utilizá-lo.
+  - **V3FW**: Software embarcado V3 que amplia as capacidades dos dispositivos compatíveis. Dispositivos homologados com firmware de mercado também podem ser integrados sem utilizá-lo.
   - **V3CLOUD**: Infraestrutura em nuvem que se comunica com os dispositivos, processa e armazena seus dados e sustenta os serviços da API.
 
 - **V3VIEW**: Interfaces para clientes que desejam acessar os recursos da solução por uma plataforma pronta. É possível utilizar a API, as interfaces ou ambas, conforme a necessidade:

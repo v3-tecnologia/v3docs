@@ -24,7 +24,7 @@ The name **V3** represents the three fundamental pillars of our technology:
 We offer a **complete** ecosystem with the **V3 API at the core of the solution**. It centralizes access to video telematics capabilities and connects our partners' applications to the other components of the ecosystem:
 - **API**: A robust, well-documented interface for integrating the solution's capabilities
 - **Hardware**: Devices compatible with V3 embedded software or selected third-party devices integrated with the API
-- **Firmware**: V3 embedded software that enhances the capabilities of compatible devices. We also integrate selected devices with the API without using our firmware
+- **Firmware**: V3 embedded software that enhances the capabilities of compatible devices. We also integrate approved devices with third-party firmware into the API.
 - **Cloud**: Secure and scalable infrastructure supporting the services exposed through the API
 - **Visualization**: Intuitive web interfaces that present the capabilities and information available through the API
 

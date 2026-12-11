@@ -25,7 +25,7 @@ Oferecemos um ecossistema **completo**, com a **API V3 como núcleo da solução
 
 - **API**: Interface robusta e bem documentada para integrar os recursos da solução
 - **Hardware**: Dispositivos compatíveis com o software embarcado V3 ou dispositivos selecionados do mercado integrados à API
-- **Firmware**: Software embarcado V3 que amplia as capacidades dos dispositivos compatíveis. Também integramos à API dispositivos selecionados que não utilizam nosso firmware
+- **Firmware**: Software embarcado V3 que amplia as capacidades dos dispositivos compatíveis. Também integramos à API dispositivos homologados com firmware de mercado.
 - **Nuvem**: Infraestrutura segura e escalável que sustenta os serviços disponibilizados pela API
 - **Visualização**: Interfaces web intuitivas que apresentam os recursos e as informações disponibilizados pela API
 
